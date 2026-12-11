@@ -1,0 +1,127 @@
+# Projet Docker local unique pour Africa-Chain. Compose impose un nom en minuscules.
+name: africa-chain
+
+# Réglages communs au backend et au worker : une seule image construite une fois.
+x-backend: &backend-common
+  image: africa-chain-backend:dev
+  environment: &backend-env
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-insecure-local-only-change-me}
+    DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+    WAGTAILAPI_BASE_URL: ${WAGTAILAPI_BASE_URL:-http://localhost:8000}
+    FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
+    DIRECTORY_PUBLIC_LISTINGS_ENABLED: ${DIRECTORY_PUBLIC_LISTINGS_ENABLED:-false}
+    DIRECTORY_CLAIMS_ENABLED: ${DIRECTORY_CLAIMS_ENABLED:-false}
+    DATABASE_URL: postgres://${POSTGRES_USER:-africa_chain}:${POSTGRES_PASSWORD:-change-me-for-local-use}@db:5432/${POSTGRES_DB:-africa_chain}
+    CELERY_BROKER_URL: redis://redis:6379/0
+    EMAIL_HOST: mailpit
+    EMAIL_PORT: 1025
+    SENTRY_DSN: ${SENTRY_DSN:-}
+  volumes:
+    - ./backend:/app
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-africa_chain}
+      POSTGRES_USER: ${POSTGRES_USER:-africa_chain}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-use}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/001-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+      start_interval: 2s
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+      start_interval: 2s
+
+  backend:
+    <<: *backend-common
+    build:
+      context: ./backend
+      target: dev
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >-
+      sh -c "python manage.py migrate --noinput
+      && python manage.py bootstrap_demo_page
+      && python manage.py runserver 0.0.0.0:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=8)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+      start_interval: 5s
+
+  # En local, un seul processus Celery : worker et planificateur (-B), un seul
+  # processus enfant. Par défaut, Celery lance un enfant par cœur (8 ici).
+  worker:
+    <<: *backend-common
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    command: >-
+      celery -A config worker -B --concurrency=1 --loglevel=info
+      --scheduler django_celery_beat.schedulers:DatabaseScheduler
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+      dockerfile: Dockerfile
+    image: africa-chain-frontend:dev
+    environment:
+      INTERNAL_API_URL: http://backend:8000
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      # Cache Next.js hors du montage hôte : sous Windows, l'écrire dans le
+      # bind mount rend la compilation de dev extrêmement lente.
+      - frontend_next:/app/.next
+    ports:
+      - "3000:3000"
+    # Le frontend a un texte de repli si l'API ne répond pas : inutile
+    # d'attendre que le backend soit en bonne santé pour démarrer.
+    depends_on:
+      - backend
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  postgres_data:
+  frontend_node_modules:
+  frontend_next:

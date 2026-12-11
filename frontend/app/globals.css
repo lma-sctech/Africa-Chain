@@ -1,0 +1,100 @@
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Jetons de la charte graphique (source : maquette-v2/styles.css). */
+:root {
+  --navy-900: #04163a;
+  --navy-800: #061e3c;
+  --navy-700: #0a2550;
+  --ink: #12233d;
+  --muted: #6f7f99;
+  --blue: #1b63c9;
+  --blue-ico: #1f6fd6;
+  --blue-soft: #eaf2fd;
+  --orange: #fe780a;
+  --orange-2: #ff9a2e;
+  --orange-title: #ffa33a;
+  --page: #f4f7fc;
+  --line: #e3e9f3;
+  --card-shadow: 0 6px 22px rgb(16 42 86 / 8%);
+  --radius: 14px;
+  --wrap: 1215px;
+  --gutter: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange-2);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Bouton d'action principal (.btn-orange de la maquette). */
+  .btn-primary {
+    background: linear-gradient(180deg, var(--orange-2), var(--orange));
+    color: #fff;
+    box-shadow: 0 6px 14px rgb(254 120 10 / 35%);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.06);
+  }
+
+  /* Lien d'évitement (.skip-link de la maquette), en propriétés logiques. */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 12px;
+    inset-block-start: -60px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    inset-block-start: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

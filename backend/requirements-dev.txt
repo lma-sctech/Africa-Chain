@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8.0,<9.0
+pytest-django>=4.9,<5.0
+ruff>=0.11,<1.0
+mypy>=1.15,<2.0
+django-stubs[compatible-mypy]>=5.1,<6.0
+wagtail-stubs>=7.4,<7.5

@@ -1,0 +1,467 @@
+openapi: 3.0.3
+info:
+  title: Africa-Chain API
+  version: 0.1.0
+  description: API du hub logistique Africa-Chain.
+paths:
+  /api/v1/directory/claims/:
+    post:
+      operationId: v1_directory_claims_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DirectoryClaimCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DirectoryClaimCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DirectoryClaimCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryClaimCreate'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryClaimConflict'
+          description: A pending claim already exists.
+        '503':
+          description: Claim submissions are disabled.
+  /api/v1/directory/countries/:
+    get:
+      operationId: v1_directory_countries_list
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DirectoryCountry'
+          description: ''
+  /api/v1/directory/organizations/:
+    get:
+      operationId: v1_directory_organizations_list
+      parameters:
+      - in: query
+        name: country
+        schema:
+          type: string
+        description: Filtre par code pays.
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Recherche les noms, villes et pays des organisations.
+      - in: query
+        name: taxonomy
+        schema:
+          type: string
+        description: Filtre par slug de taxonomie.
+      - in: query
+        name: term
+        schema:
+          type: string
+        description: Filtre par slug de terme.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDirectoryListingList'
+          description: ''
+  /api/v1/directory/organizations/{slug}/:
+    get:
+      operationId: v1_directory_organizations_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryListing'
+          description: ''
+  /api/v1/directory/taxonomies/:
+    get:
+      operationId: v1_directory_taxonomies_list
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DirectoryTaxonomy'
+          description: ''
+  /api/v1/taxonomy/kinds/:
+    get:
+      operationId: v1_taxonomy_kinds_list
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaxonKind'
+          description: ''
+  /api/v1/taxonomy/taxa/:
+    get:
+      operationId: v1_taxonomy_taxa_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaxonList'
+          description: ''
+components:
+  schemas:
+    DirectoryClaimConflict:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+      - detail
+    DirectoryClaimCreate:
+      type: object
+      properties:
+        organization:
+          type: string
+        evidence_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        message:
+          type: string
+          maxLength: 2000
+      required:
+      - organization
+    DirectoryCountry:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 8
+        label_fr:
+          type: string
+          maxLength: 160
+        label_en:
+          type: string
+          maxLength: 160
+        label_ar:
+          type: string
+          maxLength: 160
+      required:
+      - label_fr
+    DirectoryListing:
+      type: object
+      properties:
+        legal_name:
+          type: string
+        display_name:
+          type: string
+        slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        city:
+          type: string
+        country:
+          $ref: '#/components/schemas/DirectoryCountry'
+        website:
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+        taxons:
+          type: array
+          items:
+            $ref: '#/components/schemas/DirectoryTerm'
+        source_name:
+          type: string
+        source_url:
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+        collected_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        public_description:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - city
+      - collected_at
+      - country
+      - display_name
+      - is_verified
+      - legal_name
+      - slug
+      - source_name
+      - source_url
+      - taxons
+      - updated_at
+      - website
+    DirectoryTaxonomy:
+      type: object
+      properties:
+        slug:
+          type: string
+          readOnly: true
+        label_fr:
+          type: string
+          maxLength: 160
+        label_en:
+          type: string
+          maxLength: 160
+        label_ar:
+          type: string
+          maxLength: 160
+        terms:
+          type: array
+          items:
+            type: object
+            properties:
+              slug:
+                type: string
+              label_fr:
+                type: string
+              label_en:
+                type: string
+              label_ar:
+                type: string
+            required:
+            - label_ar
+            - label_en
+            - label_fr
+            - slug
+          readOnly: true
+      required:
+      - label_fr
+      - slug
+      - terms
+    DirectoryTerm:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        label_fr:
+          type: string
+          maxLength: 160
+        label_en:
+          type: string
+          maxLength: 160
+        label_ar:
+          type: string
+          maxLength: 160
+      required:
+      - label_fr
+      - slug
+    PaginatedDirectoryListingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DirectoryListing'
+    PaginatedTaxonList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Taxon'
+    Taxon:
+      type: object
+      properties:
+        kind:
+          type: string
+        kind_label:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        code:
+          type: string
+          maxLength: 8
+        label:
+          type: string
+          readOnly: true
+        label_fr:
+          type: string
+          maxLength: 160
+        label_en:
+          type: string
+          maxLength: 160
+        label_ar:
+          type: string
+          maxLength: 160
+      required:
+      - kind
+      - kind_label
+      - label
+      - label_fr
+      - slug
+    TaxonKind:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        label_fr:
+          type: string
+          maxLength: 160
+        label_en:
+          type: string
+          maxLength: 160
+        label_ar:
+          type: string
+          maxLength: 160
+        sort_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - code
+      - label_fr
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

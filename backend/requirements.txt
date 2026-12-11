@@ -1,0 +1,12 @@
+Django>=5.2,<5.3
+Wagtail>=7.4,<7.5
+wagtail-headless-preview>=0.9,<1.0
+djangorestframework>=3.16,<4.0
+drf-spectacular>=0.28,<1.0
+django-environ>=0.12,<1.0
+psycopg[binary]>=3.2,<4.0
+celery[redis]>=5.5,<6.0
+django-celery-beat>=2.8,<3.0
+sentry-sdk[django]>=2.0,<3.0
+gunicorn>=27.0,<28.0
+whitenoise>=6.12,<7.0
