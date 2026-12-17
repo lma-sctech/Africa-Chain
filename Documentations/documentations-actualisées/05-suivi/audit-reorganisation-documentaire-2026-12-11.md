@@ -20,3 +20,10 @@ Le nom du projet et du nouveau dépôt est **Africa-Chain**. Les identifiants te
 - Le corpus contient 30 fichiers Markdown dans le dossier réorganisé, 17 fichiers de prototype et un README d’entrée dans `Documentations/`.
 - Les notes de sources supprimées n’étaient ni une liste autorisée, ni un registre opérationnel, ni une preuve d’implémentation.
 - Cette réorganisation documentaire ne vaut pas validation fonctionnelle, juridique, visuelle ou de déploiement.
+
+## Mise à jour du cadrage — 16 décembre 2026
+
+- La vision produit V2 et l’ADR 0018 fixent le projet externe comme propriétaire de la collecte et du traitement automatisés ; Africa-Chain conserve l’édition, l’import manuel, la gouvernance et la publication dans le hub.
+- L’ADR 0009, proposition de prototype de collecte désormais hors périmètre, a été supprimé. L’ancien lot de collecteurs a été retiré du plan actif et remplacé par une éventuelle intégration contractuelle.
+- Le document `veille-et-sources.md` a été actualisé pour encadrer les sources éditoriales, les imports manuels et l’intégration externe ; son ancien cadrage de moteur de veille est obsolète.
+- Les audits du 11 décembre sont conservés comme preuves historiques et signalés comme tels ; leurs recommandations résolues ne sont plus des tâches courantes.

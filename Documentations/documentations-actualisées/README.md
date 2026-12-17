@@ -5,7 +5,7 @@ Ce dossier est la référence documentaire active du dépôt. Il distingue les d
 ## Parcours de lecture
 
 1. [Charte documentaire](00-gouvernance/charte-documentaire.md) : règles de rédaction, de preuve et de maintenance.
-2. [Ligne directrice produit](01-produit/ligne-directrice.md) : objectif, périmètre et principes qui guident les choix.
+2. [Ligne directrice produit](01-produit/ligne-directrice.md), [vision produit / feuille de route V2](01-produit/vision-et-feuille-de-route-v2.md), [politique d’accès public et comptes](01-produit/politique-acces-public-et-comptes.md) et [brief de schéma visuel](01-produit/schema-visuel-projet.md) : arbitrages, accès, périmètre de lancement, frontière avec le projet de collecte, jalons et consignes graphiques.
 3. [Architecture et données observées](02-architecture/architecture-et-donnees.md) : état « as built », avec limites et date d’observation.
 4. [Contrat API Wagtail](03-contrats/api-wagtail-headless.md) : contrat consommé par le frontend.
 5. [Décisions d’architecture](04-decisions/adr/README.md) : décisions acceptées et propositions encore ouvertes.
