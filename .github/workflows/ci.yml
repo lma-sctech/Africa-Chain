@@ -31,6 +31,20 @@ jobs:
           docker compose run --rm --no-deps frontend npm test
       - name: Frontend production build
         run: docker compose run --rm --no-deps frontend npm run build
+      - name: Browser E2E and accessibility
+        timeout-minutes: 30
+        run: |
+          docker compose up -d backend frontend mailpit
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3000/fr/compte/connexion >/dev/null; then
+              break
+            fi
+            sleep 5
+          done
+          curl --fail --silent http://127.0.0.1:3000/fr/compte/connexion >/dev/null
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/frontend:/app" -w /app node:22-bookworm \
+            sh -lc "npm ci --no-audit --no-fund && npx playwright install --with-deps chromium && npm run test:e2e"
       - name: OpenAPI schema and generated client are up to date
         run: |
           docker compose run --rm -T backend \

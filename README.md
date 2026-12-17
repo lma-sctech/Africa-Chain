@@ -29,6 +29,13 @@ docker compose up --build
 | Schéma OpenAPI de l’API DRF | http://localhost:8000/api/schema/ |
 | Boîte e-mail de développement (Mailpit) | http://localhost:8025 |
 
+Les parcours de compte V1 (inscription, vérification d’adresse, connexion par nom d’utilisateur ou e-mail,
+profil/langue, déconnexion et réinitialisation du mot de passe) sont accessibles sous
+`/fr/compte/`, `/en/compte/` et `/ar/compte/`. Ils sont activés par défaut en développement uniquement ;
+`PUBLIC_ACCOUNTS_ENABLED` doit être explicitement configuré pour les activer ailleurs. Les e-mails de
+vérification et de réinitialisation sont capturés par Mailpit en local. Les règles de consentement,
+d’export et de suppression ne sont pas encore définies et ces fonctions ne sont donc pas proposées.
+
 En mode développement (`DJANGO_DEBUG=true`), Compose crée et publie une page Wagtail de démonstration
 (`bienvenue`). La commande refuse de s’exécuter lorsque `DEBUG` est désactivé et ne modifie jamais
 une page existante. Pour accéder au back-office, créez un compte :

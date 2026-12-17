@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  ...(process.env.NODE_ENV === "development" ? { allowedDevOrigins: ["frontend"] } : {}),
 };
 
 // Le plugin Sentry (instrumentation du build, envoi des sourcemaps) ne sert

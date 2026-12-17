@@ -12,6 +12,7 @@ const labels = {
   website: "Site web",
   source: "Source",
   sourceLink: "Consulter la source",
+  claim: "Revendiquer cette fiche",
   categories: "Activités et catégories",
 };
 

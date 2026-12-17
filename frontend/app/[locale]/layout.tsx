@@ -20,6 +20,7 @@ export async function generateMetadata({
   return {
     title: siteConfig.name,
     description: t("description"),
+    referrer: "no-referrer",
   };
 }
 
@@ -63,6 +64,9 @@ export default async function LocaleLayout({
     },
     { href: `/${locale}/annuaire`, label: t("home.directory") },
   ];
+  if (process.env.PUBLIC_ACCOUNTS_ENABLED === "true") {
+    navigation.push({ href: `/${locale}/compte/connexion`, label: t("account.label") });
+  }
 
   return (
     <html lang={locale} dir={getTextDirection(locale)}>
@@ -83,7 +87,7 @@ export default async function LocaleLayout({
         <SiteFooter
           locale={locale}
           navigation={navigation}
-          navigationLabel={t("site.navigation")}
+          navigationLabel={t("site.footerNavigation")}
           tagline={t("site.tagline")}
         />
       </body>

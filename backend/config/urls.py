@@ -25,6 +25,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("cms/", include(wagtailadmin_urls)),
     path("api/v1/directory/", include("apps.directory.api_urls")),
+    path("api/v1/accounts/", include("apps.accounts.api_urls")),
     path("api/v1/taxonomy/", include("apps.taxonomy.api_urls")),
     path("api/v2/", api_router.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

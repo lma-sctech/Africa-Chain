@@ -26,11 +26,7 @@ export function SiteHeader({
   return (
     <header className="bg-navy-800 text-white">
       <div className="mx-auto flex min-h-[76px] max-w-wrap flex-wrap items-center justify-between gap-x-6 gap-y-3 px-gutter py-3">
-        <Link
-          aria-label={`${siteConfig.name}, ${homeLabel}`}
-          className="flex items-center gap-2"
-          href={`/${locale}`}
-        >
+        <Link className="flex items-center gap-2" href={`/${locale}`}>
           {siteConfig.logo ? (
             // eslint-disable-next-line @next/next/no-img-element -- keep the logo placeholder generic until brand asset and delivery are approved
             <img alt={siteConfig.logo.alt} height={52} src={siteConfig.logo.src} width={52} />
@@ -41,6 +37,7 @@ export function SiteHeader({
             </strong>
             <small className="mt-[5px] text-[11px] font-medium text-[#dfe7f3]">{tagline}</small>
           </span>
+          <span className="sr-only">{homeLabel}</span>
         </Link>
         <nav aria-label={navigationLabel} className="hidden lg:block">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
