@@ -8,6 +8,10 @@ from apps.accounts.models import AccountProfile
 User = get_user_model()
 
 
+class CsrfTokenSerializer(serializers.Serializer):
+    csrfToken = serializers.CharField()
+
+
 class RegistrationSerializer(serializers.Serializer):
     username = serializers.CharField(max_length=150)
     email = serializers.EmailField(max_length=254)

@@ -29,6 +29,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.api_serializers import (
     AccountProfileSerializer,
+    CsrfTokenSerializer,
     EmailSerializer,
     EmailVerificationConfirmSerializer,
     LoginSerializer,
@@ -79,6 +80,7 @@ class CsrfTokenView(APIView):
     permission_classes = [AllowAny]
     authentication_classes: list[type[BaseAuthentication]] = []
 
+    @extend_schema(responses=CsrfTokenSerializer)
     def get(self, request):
         require_accounts_enabled()
         return Response({"csrfToken": get_token(request)})
