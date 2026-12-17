@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.cms",
     "apps.directory",
     "apps.taxonomy",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -144,6 +145,11 @@ WAGTAIL_HEADLESS_PREVIEW = {
 
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_RATES": {
+        "account_register": "5/hour",
+        "account_login": "10/hour",
+        "account_email": "5/hour",
+    },
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Africa-Chain API",
@@ -156,6 +162,17 @@ SPECTACULAR_SETTINGS = {
 EMAIL_HOST = env("EMAIL_HOST", default="mailpit")
 EMAIL_PORT = env.int("EMAIL_PORT", default=1025)
 DEFAULT_FROM_EMAIL = "Africa-Chain <noreply@africa-chain.local>"
+PUBLIC_ACCOUNTS_ENABLED = env.bool("PUBLIC_ACCOUNTS_ENABLED", default=DEBUG)
+CSRF_TRUSTED_ORIGINS = env.list(
+    "CSRF_TRUSTED_ORIGINS",
+    default=[FRONTEND_BASE_URL] + (["http://frontend:3000"] if DEBUG else []),
+)
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = env.bool("SESSION_COOKIE_SECURE", default=not DEBUG)
+CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_SECURE = env.bool("CSRF_COOKIE_SECURE", default=not DEBUG)
 CELERY_BROKER_URL = env(
     "CELERY_BROKER_URL",
     default="redis://redis:6379/0",

@@ -11,6 +11,7 @@ type DirectoryDetailLabels = {
   source: string;
   sourceLink: string;
   categories: string;
+  claim: string;
 };
 
 function safeHttpUrl(value: string): string | null {
@@ -119,6 +120,14 @@ export function DirectoryDetailPage({
             </a>
           </p>
         ) : null}
+        <p className="mt-8 border-t border-line pt-5">
+          <Link
+            className="inline-flex min-h-11 items-center font-semibold text-blue hover:underline"
+            href={`/${locale}/annuaire/${encodeURIComponent(listing.slug)}/revendiquer`}
+          >
+            {labels.claim}
+          </Link>
+        </p>
       </article>
     </main>
   );

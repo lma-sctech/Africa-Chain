@@ -1,7 +1,7 @@
 # Architecture actuelle et modèle de données — Africa-Chain
 
 **Référence pour audit technique** · état du dépôt et de la base locale observés le
-10 décembre 2026.
+11 décembre 2026.
 
 ## 1. Objet et méthode de lecture
 
@@ -125,6 +125,15 @@ l’API est dans [wagtail-headless-contract.md](../03-contrats/api-wagtail-headl
   authentifié. Une organisation doit être vérifiée, publiée et rattachée à un pays actif ;
   une seconde demande en attente par le même utilisateur renvoie `409 Conflict`.
 
+Les routes de compte `POST /api/v1/accounts/register/`, `POST/DELETE /api/v1/accounts/session/` et
+`GET/PATCH /api/v1/accounts/me/` couvrent inscription, sessions Django et profil minimal. Les routes
+de verification d'adresse, de demande de reinitialisation, de confirmation et de jeton CSRF sont
+decrites dans le schema OpenAPI. Le navigateur passe par des Route Handlers same-origin Next.js qui
+relaient les cookies et le jeton CSRF vers l'API interne. `PUBLIC_ACCOUNTS_ENABLED` suit `DEBUG` par
+defaut : actif en developpement/test, ferme hors debug sauf activation explicite. La politique de
+donnees, les consentements optionnels et le prestataire de courrier reel restent a valider avant
+mise en service.
+
 La liste publique ne renvoie que les fiches publiées d’organisations vérifiées dans un
 pays actif. Les réglages `DIRECTORY_PUBLIC_LISTINGS_ENABLED` et
 `DIRECTORY_CLAIMS_ENABLED` sont désactivés par défaut. Les modèles et leur administration
@@ -185,9 +194,8 @@ Africa-Chain/
 ```
 
 `apps/core` ne contient pas, à la date d’observation, un modèle d’événements métier :
-son rôle actuel visible est l’initialisation d’extensions PostgreSQL. L’authentification
-utilise le modèle Django configuré par défaut ; aucun modèle utilisateur métier/persona
-ou application `accounts` n’est défini dans le code observé.
+L’authentification utilise le modèle Django configuré par défaut, complété par
+apps.accounts.AccountProfile. Aucun modèle de persona n’est défini ; les parcours restent génériques.
 
 ## 6. Modèle relationnel métier
 

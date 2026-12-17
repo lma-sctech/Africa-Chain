@@ -47,6 +47,7 @@ export default async function DirectoryListingRoute({
         source: t("source"),
         sourceLink: t("sourceLink"),
         categories: t("categories"),
+        claim: t("claim"),
       }}
       listing={listing}
       locale={locale}
