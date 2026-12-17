@@ -8,6 +8,8 @@ import {
 } from "@/lib/content-sections";
 import {
   loadContentCollection,
+  loadContentThemeOptions,
+  type ContentTaxonOption,
   getContentPageBySlug,
   type WagtailContentPage,
 } from "@/lib/wagtail";
@@ -30,14 +32,14 @@ export default async function WagtailPageRoute({
   searchParams,
 }: {
   params: Promise<{ locale: string; slug: string }>;
-  searchParams: Promise<{ page?: string | string[]; q?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; q?: string | string[]; theme?: string | string[] }>;
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
   const section = getContentSectionFromSlug(slug, locale);
   if (section) {
-    const [{ page: rawPage, q: rawQuery }, homeT, listT, commonT, siteT] = await Promise.all([
+    const [{ page: rawPage, q: rawQuery, theme: rawTheme }, homeT, listT, commonT, siteT] = await Promise.all([
       searchParams,
       getTranslations("home"),
       getTranslations("contentList"),
@@ -48,15 +50,23 @@ export default async function WagtailPageRoute({
     const requestedPage = Number(pageValue);
     const queryValue = Array.isArray(rawQuery) ? rawQuery[0] : rawQuery;
     const query = queryValue?.trim() ?? "";
+    const themeValue = Array.isArray(rawTheme) ? rawTheme[0] : rawTheme;
+    const theme = themeValue?.trim() ?? "";
     const pageNumber =
       Number.isSafeInteger(requestedPage) && requestedPage > 0
         ? requestedPage
         : 1;
     let collection = null;
     try {
-      collection = await loadContentCollection(section, locale, pageNumber, 12, query);
+      collection = await loadContentCollection(section, locale, pageNumber, 12, query, theme);
     } catch (error) {
       console.error(`Impossible de charger la rubrique CMS « ${section} ».`, error);
+    }
+    let themes: ContentTaxonOption[] = [];
+    try {
+      themes = await loadContentThemeOptions(locale);
+    } catch (error) {
+      console.error("Impossible de charger les thèmes CMS.", error);
     }
 
     const totalPages = collection
@@ -74,6 +84,8 @@ export default async function WagtailPageRoute({
           searchLabel: listT("searchLabel"),
           searchPlaceholder: listT("searchPlaceholder"),
           searchButton: listT("searchButton"),
+          themeLabel: listT("themeLabel"),
+          allThemes: listT("allThemes"),
           imageUnavailable: listT("imageUnavailable"),
           imageCredit: listT("imageCredit"),
           source: homeT("source"),
@@ -93,6 +105,8 @@ export default async function WagtailPageRoute({
         }}
         locale={locale}
         query={query}
+        theme={theme}
+        themes={themes}
         section={section}
         title={homeT(sectionTitleKeys[section])}
       />

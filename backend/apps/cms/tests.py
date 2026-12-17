@@ -570,3 +570,38 @@ def test_public_pages_api_excludes_unpublished_drafts():
     assert response.status_code == 200
     assert response.json()["meta"]["total_count"] == 0
     assert response.json()["items"] == []
+
+
+@pytest.mark.django_db
+def test_public_pages_api_filters_published_regulations_by_theme():
+    root_page = Site.objects.get(is_default_site=True).root_page
+    kind = TaxonKind.objects.get(code="theme")
+    theme = Taxon.objects.create(
+        kind=kind,
+        slug="commerce",
+        label_fr="Commerce",
+        label_en="Trade",
+    )
+    page = RegulationPage(
+        title="Règle commerciale publiée",
+        slug="regle-commerciale-publiee",
+        source_name="Autorité",
+        source_url="https://example.test/regle",
+    )
+    root_page.add_child(instance=page)
+    page.themes.add(theme)
+    page.save_revision().publish()
+
+    matching = Client().get(
+        "/api/v2/pages/",
+        {"type": "cms.RegulationPage", "theme": "commerce", "locale": "fr"},
+    )
+    missing = Client().get(
+        "/api/v2/pages/",
+        {"type": "cms.RegulationPage", "theme": "other", "locale": "fr"},
+    )
+
+    assert matching.status_code == 200
+    assert [item["id"] for item in matching.json()["items"]] == [page.id]
+    assert missing.status_code == 200
+    assert missing.json()["items"] == []

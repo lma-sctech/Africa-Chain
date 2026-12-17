@@ -13,6 +13,8 @@ const labels = {
   searchLabel: "Rechercher dans cette rubrique",
   searchPlaceholder: "Saisir un ou plusieurs mots",
   searchButton: "Rechercher",
+  themeLabel: "Thème",
+  allThemes: "Tous les thèmes",
   imageUnavailable: "Image indisponible.",
   imageCredit: "Crédit de l’image",
   source: "Source",
@@ -92,6 +94,27 @@ describe("ContentListPage", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent("Rubrique indisponible.");
     expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
+  });
+
+  it("renders the API-backed theme filter and preserves it in pagination", () => {
+    render(
+      <ContentListPage
+        collection={collection}
+        labels={labels}
+        locale="fr"
+        section="regulations"
+        title="Réglementation"
+        query="transport"
+        theme="commerce"
+        themes={[{ slug: "commerce", label: "Commerce" }]}
+      />,
+    );
+
+    expect(screen.getByRole("combobox", { name: "Thème" })).toHaveValue("commerce");
+    expect(screen.getByRole("link", { name: "Suivant" })).toHaveAttribute(
+      "href",
+      "/fr/reglementation?q=transport&theme=commerce&page=3",
+    );
   });
 
   it("shows the publication date for NewsPage items", () => {
