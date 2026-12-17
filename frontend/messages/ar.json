@@ -178,6 +178,20 @@
     "signInRequired": "سجّل الدخول قبل إرسال الطلب.",
     "unavailable": "الخدمة غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.",
     "invalid": "تعذر إرسال الطلب. تحقق من المعلومات وحاول مرة أخرى.",
-    "loadError": "الدليل غير متاح مؤقتًا. حاول مرة أخرى لاحقًا."
+    "loadError": "الدليل غير متاح مؤقتًا. حاول مرة أخرى لاحقًا.",
+    "historyTitle": "طلباتي لإثبات الصلة",
+    "historyLoading": "جارٍ تحميل طلباتك…",
+    "historyError": "سجل الطلبات غير متاح مؤقتًا.",
+    "historyEmpty": "لم ترسل طلب إثبات صلة بعد.",
+    "historyStatus": "الحالة",
+    "historySubmitted": "أُرسل في",
+    "historyDecision": "القرار في",
+    "historyPagination": "صفحات سجل الطلبات",
+    "historyPrevious": "السابق",
+    "historyNext": "التالي",
+    "historyPage": "الصفحة",
+    "pending": "قيد الانتظار",
+    "approved": "مقبول",
+    "rejected": "مرفوض"
   }
 }

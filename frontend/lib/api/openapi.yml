@@ -208,6 +208,20 @@ paths:
         '202':
           description: Demande traitée sans révéler l’existence du compte.
   /api/v1/directory/claims/:
+    get:
+      operationId: v1_directory_claims_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryClaimListResponse'
+          description: ''
     post:
       operationId: v1_directory_claims_create
       tags:
@@ -425,6 +439,48 @@ components:
           type: string
       required:
       - csrfToken
+    DirectoryClaim:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        organization_slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        organization_name:
+          type: string
+          readOnly: true
+        evidence_url:
+          type: string
+          format: uri
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - decided_at
+      - evidence_url
+      - id
+      - message
+      - organization_name
+      - organization_slug
+      - status
     DirectoryClaimConflict:
       type: object
       properties:
@@ -449,6 +505,28 @@ components:
           maxLength: 2000
       required:
       - organization
+    DirectoryClaimListResponse:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DirectoryClaim'
+      required:
+      - count
+      - next
+      - previous
+      - results
     DirectoryCountry:
       type: object
       properties:
@@ -722,6 +800,16 @@ components:
       - email
       - password
       - username
+    StatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      type: string
+      description: |-
+        * `pending` - En attente
+        * `approved` - Approuvée
+        * `rejected` - Refusée
     Taxon:
       type: object
       properties:

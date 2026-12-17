@@ -6,11 +6,28 @@ from django.db.migrations.executor import MigrationExecutor
 from django.test import override_settings
 from rest_framework.test import APIClient
 
+from apps.accounts.models import AccountProfile
 from apps.directory.models import (
+    DirectoryClaim,
     DirectoryListing,
     Organization,
 )
 from apps.taxonomy.models import Taxon, TaxonKind
+
+
+def create_member(*, username: str, email: str | None = None, verified: bool = True):
+    email = email or f"{username}@example.test"
+    user = get_user_model().objects.create_user(
+        username=username,
+        email=email,
+        password="Safe-Password-9082",
+    )
+    AccountProfile.objects.create(
+        user=user,
+        email_normalized=email.strip().lower(),
+        email_verified=verified,
+    )
+    return user
 
 
 def create_directory_listing(
@@ -206,7 +223,7 @@ def test_claim_submission_requires_authentication():
 @override_settings(DIRECTORY_PUBLIC_LISTINGS_ENABLED=True, DIRECTORY_CLAIMS_ENABLED=True)
 def test_authenticated_claim_submission_creates_a_pending_review():
     listing = create_directory_listing()
-    user = get_user_model().objects.create_user(username="claimer", password="test-password")
+    user = create_member(username="claimer")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -228,12 +245,111 @@ def test_authenticated_claim_submission_creates_a_pending_review():
 
 @pytest.mark.django_db
 @override_settings(DIRECTORY_PUBLIC_LISTINGS_ENABLED=True, DIRECTORY_CLAIMS_ENABLED=True)
+def test_claim_submission_requires_verified_current_account_email():
+    listing = create_directory_listing()
+    unverified = create_member(username="unverified", verified=False)
+    stale_email = create_member(username="stale-email")
+    stale_email.email = "changed@example.test"
+    stale_email.save(update_fields=["email"])
+
+    for user in (unverified, stale_email):
+        client = APIClient()
+        client.force_authenticate(user=user)
+        response = client.post(
+            "/api/v1/directory/claims/",
+            {"organization": listing.organization.slug},
+            format="json",
+        )
+        assert response.status_code == 403
+
+    assert listing.organization.claims.count() == 0
+
+
+@pytest.mark.django_db
+@override_settings(DIRECTORY_PUBLIC_LISTINGS_ENABLED=True, DIRECTORY_CLAIMS_ENABLED=True)
+def test_staff_member_cannot_submit_a_claim():
+    listing = create_directory_listing()
+    user = create_member(username="directory-staff")
+    user.is_staff = True
+    user.save(update_fields=["is_staff"])
+    client = APIClient()
+    client.force_authenticate(user=user)
+
+    response = client.post(
+        "/api/v1/directory/claims/",
+        {"organization": listing.organization.slug},
+        format="json",
+    )
+
+    assert response.status_code == 403
+    assert listing.organization.claims.count() == 0
+
+
+@pytest.mark.django_db
+@override_settings(PUBLIC_ACCOUNTS_ENABLED=True, DIRECTORY_PUBLIC_LISTINGS_ENABLED=True)
+def test_member_cannot_create_or_publish_directory_listings():
+    listing = create_directory_listing()
+    member = create_member(username="member-cannot-publish")
+    client = APIClient()
+    client.force_authenticate(user=member)
+
+    create_response = client.post(
+        "/api/v1/directory/organizations/",
+        {"legal_name": "Fiche non autorisée"},
+        format="json",
+    )
+    update_response = client.patch(
+        f"/api/v1/directory/organizations/{listing.organization.slug}/",
+        {"status": DirectoryListing.Status.PUBLISHED},
+        format="json",
+    )
+
+    assert create_response.status_code == 405
+    assert update_response.status_code == 405
+    listing.refresh_from_db()
+    assert listing.status == DirectoryListing.Status.PUBLISHED
+
+
+@pytest.mark.django_db
+@override_settings(
+    PUBLIC_ACCOUNTS_ENABLED=True,
+    DIRECTORY_PUBLIC_LISTINGS_ENABLED=True,
+    DIRECTORY_CLAIMS_ENABLED=True,
+)
+def test_member_claim_history_is_scoped_to_session_and_never_exposes_review_notes():
+    first_listing = create_directory_listing(name="Société A", slug="societe-a")
+    second_listing = create_directory_listing(name="Société B", slug="societe-b")
+    first_user = create_member(username="member-a")
+    second_user = create_member(username="member-b")
+    first_claim = DirectoryClaim.objects.create(
+        claimant=first_user,
+        organization=first_listing.organization,
+        message="Ma demande personnelle.",
+        review_notes="Note interne confidentielle.",
+    )
+    DirectoryClaim.objects.create(
+        claimant=second_user,
+        organization=second_listing.organization,
+        message="Demande de l’autre membre.",
+    )
+    client = APIClient()
+    client.force_authenticate(user=first_user)
+
+    response = client.get("/api/v1/directory/claims/?claimant=member-b")
+
+    assert response.status_code == 200
+    assert response.json()["count"] == 1
+    assert [item["id"] for item in response.json()["results"]] == [first_claim.pk]
+    assert response.json()["results"][0]["organization_slug"] == "societe-a"
+    assert response.json()["results"][0]["message"] == "Ma demande personnelle."
+    assert "review_notes" not in response.json()["results"][0]
+
+
+@pytest.mark.django_db
+@override_settings(DIRECTORY_PUBLIC_LISTINGS_ENABLED=True, DIRECTORY_CLAIMS_ENABLED=True)
 def test_claim_submission_rejects_inactive_country_organizations():
     listing = create_directory_listing(country_code="SN")
-    user = get_user_model().objects.create_user(
-        username="inactive-country",
-        password="test-password",
-    )
+    user = create_member(username="inactive-country")
     client = APIClient()
     client.force_authenticate(user=user)
 
@@ -251,10 +367,7 @@ def test_claim_submission_rejects_inactive_country_organizations():
 @override_settings(DIRECTORY_PUBLIC_LISTINGS_ENABLED=True, DIRECTORY_CLAIMS_ENABLED=True)
 def test_duplicate_pending_claim_returns_conflict_without_creating_another_claim():
     listing = create_directory_listing()
-    user = get_user_model().objects.create_user(
-        username="duplicate-claimer",
-        password="test-password",
-    )
+    user = create_member(username="duplicate-claimer")
     client = APIClient()
     client.force_authenticate(user=user)
     payload = {"organization": listing.organization.slug, "message": "Demande de test."}

@@ -1,18 +1,30 @@
 from datetime import date, timedelta
 from io import BytesIO
+from types import SimpleNamespace
 
 import pytest
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.db import transaction
 from django.test import Client, override_settings
+from django.urls import reverse
 from django.utils import timezone
 from PIL import Image as PillowImage
 from wagtail.images import get_image_model
-from wagtail.models import Site
+from wagtail.models import GroupPagePermission, Site, Workflow, WorkflowPage, WorkflowTask
 
+from apps.cms.access_roles import (
+    DIRECTORY_REVIEWER_GROUP_NAME,
+    EDITOR_GROUP_NAME,
+    EDITORIAL_TASK_NAME,
+    EDITORIAL_WORKFLOW_NAME,
+    PUBLISHER_GROUP_NAME,
+)
 from apps.cms.models import (
     EventPage,
     NewsPage,
@@ -20,6 +32,7 @@ from apps.cms.models import (
     ResourcePage,
     StandardPage,
 )
+from apps.cms.workflows import DistinctSubmitterApprovalTask
 from apps.taxonomy.models import Taxon, TaxonKind
 
 
@@ -84,6 +97,134 @@ def test_published_standard_page_is_available_from_wagtail_api():
 
     assert response.status_code == 200
     assert any(item["title"] == page.title for item in response.json()["items"])
+
+
+@pytest.mark.django_db
+def test_access_role_provisioning_is_idempotent_and_least_privileged():
+    member = get_user_model().objects.create_user(username="ordinary-member")
+
+    call_command("configure_access_roles")
+    call_command("configure_access_roles")
+
+    editor = Group.objects.get(name=EDITOR_GROUP_NAME)
+    publisher = Group.objects.get(name=PUBLISHER_GROUP_NAME)
+    directory_reviewer = Group.objects.get(name=DIRECTORY_REVIEWER_GROUP_NAME)
+    root_page = Site.objects.get(is_default_site=True).root_page
+    editor_permissions = set(
+        GroupPagePermission.objects.filter(group=editor, page=root_page).values_list(
+            "permission__codename", flat=True
+        )
+    )
+    assert editor_permissions == {"add_page", "change_page"}
+    assert not GroupPagePermission.objects.filter(group=publisher).exists()
+    assert not GroupPagePermission.objects.filter(group=directory_reviewer).exists()
+    assert set(directory_reviewer.permissions.values_list("codename", flat=True)) == {
+        "add_organization",
+        "change_organization",
+        "view_organization",
+        "add_directorylisting",
+        "change_directorylisting",
+        "view_directorylisting",
+        "change_directoryclaim",
+        "view_directoryclaim",
+    }
+    assert not directory_reviewer.permissions.filter(codename__startswith="delete_").exists()
+    assert not directory_reviewer.permissions.filter(codename="access_admin").exists()
+    assert not member.is_staff
+    assert Workflow.objects.filter(name=EDITORIAL_WORKFLOW_NAME, active=True).count() == 1
+    workflow = Workflow.objects.get(name=EDITORIAL_WORKFLOW_NAME)
+    task = workflow.workflow_tasks.get().task.specific
+    assert isinstance(task, DistinctSubmitterApprovalTask)
+    assert task.name == EDITORIAL_TASK_NAME
+    assert list(task.groups.all()) == [publisher]
+    assert WorkflowPage.objects.filter(page=root_page, workflow=workflow).count() == 1
+    assert WorkflowTask.objects.filter(workflow=workflow).count() == 1
+
+
+@pytest.mark.django_db
+def test_wagtail_editor_and_directory_reviewer_back_offices_are_separate():
+    call_command("configure_access_roles")
+    user_model = get_user_model()
+    editor = user_model.objects.create_user(username="content-editor", is_staff=True)
+    editor.groups.add(Group.objects.get(name=EDITOR_GROUP_NAME))
+    directory_reviewer = user_model.objects.create_user(
+        username="directory-reviewer",
+        is_staff=True,
+    )
+    directory_reviewer.groups.add(Group.objects.get(name=DIRECTORY_REVIEWER_GROUP_NAME))
+
+    editor_client = Client()
+    editor_client.force_login(editor)
+    reviewer_client = Client()
+    reviewer_client.force_login(directory_reviewer)
+
+    assert editor_client.get("/cms/").status_code == 200
+    assert editor_client.get(reverse("directory_admin:index")).status_code == 302
+    assert reviewer_client.get(reverse("directory_admin:index")).status_code == 200
+    assert reviewer_client.get("/cms/").status_code in {302, 403}
+    assert directory_reviewer.has_perm("directory.add_organization")
+    assert directory_reviewer.has_perm("directory.change_organization")
+    assert directory_reviewer.has_perm("directory.add_directorylisting")
+    assert directory_reviewer.has_perm("directory.change_directorylisting")
+    assert directory_reviewer.has_perm("directory.change_directoryclaim")
+    assert not directory_reviewer.has_perm("directory.delete_directorylisting")
+    assert not directory_reviewer.has_perm("wagtailcore.publish_page")
+
+    root_page = Site.objects.get(is_default_site=True).root_page
+    draft = StandardPage(title="Brouillon", slug="brouillon")
+    root_page.add_child(instance=draft)
+    draft.save_revision(user=editor)
+    page_permissions = draft.permissions_for_user(editor)
+    assert page_permissions.can_edit()
+    assert page_permissions.can_submit_for_moderation()
+    assert not page_permissions.can_publish()
+    assert not draft.permissions_for_user(directory_reviewer).can_publish()
+
+
+@pytest.mark.django_db
+def test_member_cannot_access_either_back_office():
+    member = get_user_model().objects.create_user(username="public-member", is_staff=False)
+    client = Client()
+    client.force_login(member)
+
+    assert client.get(reverse("directory_admin:index")).status_code == 302
+    assert client.get("/cms/").status_code in {302, 403}
+
+
+@pytest.mark.django_db
+def test_editor_and_publisher_groups_cannot_be_combined():
+    call_command("configure_access_roles")
+    user = get_user_model().objects.create_user(username="role-overlap")
+    user.groups.add(Group.objects.get(name=EDITOR_GROUP_NAME))
+
+    with pytest.raises(ValidationError, match="ne peut pas cumuler"):
+        with transaction.atomic():
+            user.groups.add(Group.objects.get(name=PUBLISHER_GROUP_NAME))
+
+    assert set(user.groups.values_list("name", flat=True)) == {EDITOR_GROUP_NAME}
+
+
+@pytest.mark.django_db
+def test_workflow_task_denies_self_approval_even_for_superusers():
+    call_command("configure_access_roles")
+    user_model = get_user_model()
+    submitter = user_model.objects.create_superuser(
+        username="workflow-submitter",
+        email="submitter@example.test",
+        password="Safe-Password-9082",
+    )
+    publisher = user_model.objects.create_user(username="workflow-publisher", is_staff=True)
+    publisher_group = Group.objects.get(name=PUBLISHER_GROUP_NAME)
+    publisher.groups.add(publisher_group)
+    task = DistinctSubmitterApprovalTask.objects.get(name=EDITORIAL_TASK_NAME)
+    workflow_state = SimpleNamespace(requested_by_id=submitter.pk)
+    page = SimpleNamespace(current_workflow_state=workflow_state)
+    task_state = SimpleNamespace(workflow_state=workflow_state)
+
+    assert task.get_actions(page, submitter) == []
+    assert task.get_actions(page, publisher)
+    with pytest.raises(PermissionDenied):
+        task.on_action(task_state, submitter, "approve")
 
 
 @pytest.mark.django_db

@@ -178,6 +178,20 @@
     "signInRequired": "Sign in before sending a request.",
     "unavailable": "The service is temporarily unavailable. Try again later.",
     "invalid": "The request could not be sent. Check the details and try again.",
-    "loadError": "The directory is temporarily unavailable. Try again later."
+    "loadError": "The directory is temporarily unavailable. Try again later.",
+    "historyTitle": "My claim requests",
+    "historyLoading": "Loading your requests…",
+    "historyError": "Your request history is temporarily unavailable.",
+    "historyEmpty": "You have not submitted a claim request yet.",
+    "historyStatus": "Status",
+    "historySubmitted": "Submitted",
+    "historyDecision": "Decision",
+    "historyPagination": "Your request history pagination",
+    "historyPrevious": "Previous",
+    "historyNext": "Next",
+    "historyPage": "Page",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
   }
 }

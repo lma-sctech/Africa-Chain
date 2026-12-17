@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from apps.directory.api_views import (
-    DirectoryClaimCreateView,
+    DirectoryClaimView,
     DirectoryCountryListView,
     DirectoryListingViewSet,
     DirectoryTaxonomyListView,
@@ -15,5 +15,5 @@ urlpatterns = [
     path("", include(router.urls)),
     path("countries/", DirectoryCountryListView.as_view(), name="directory-countries"),
     path("taxonomies/", DirectoryTaxonomyListView.as_view(), name="directory-taxonomies"),
-    path("claims/", DirectoryClaimCreateView.as_view(), name="directory-claim-create"),
+    path("claims/", DirectoryClaimView.as_view(), name="directory-claims"),
 ]

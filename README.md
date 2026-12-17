@@ -97,6 +97,12 @@ docker build --target prod -t africa-chain-frontend frontend
 - **Backend** : gunicorn et whitenoise, utilisateur non root. Les fichiers statiques sont collectés au build.
   Les migrations ne sont pas lancées au démarrage : `python manage.py migrate` fait partie du déploiement.
   `DJANGO_SECRET_KEY`, `DATABASE_URL` et `DJANGO_ALLOWED_HOSTS` sont obligatoires.
+  Après les migrations, exécuter `python manage.py configure_access_roles` pour créer les groupes
+  réservés Africa-Chain et le workflow éditorial. La commande peut être rejouée ; elle échoue sans
+  écraser un workflow racine Wagtail préexistant qui aurait une autre configuration. Affecter
+  ensuite les comptes du personnel aux groupes validés ; le réviseur d’annuaire doit aussi être
+  `is_staff` pour accéder à `/admin/`. Un même utilisateur ne peut pas cumuler rédacteur et
+  éditeur-publicateur, et un auteur ne peut pas approuver son propre contenu.
 - **Frontend** : sortie `standalone` de Next.js, utilisateur `node`. `INTERNAL_API_URL` est lue à l’exécution.
 
 Après fusion sur `main`, la CI publie les deux images sur GHCR (`ghcr.io/lma-sctech/africa-chain-backend`

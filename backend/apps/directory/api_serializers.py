@@ -1,4 +1,4 @@
-from typing import TypedDict
+from typing import TypedDict, cast
 
 from rest_framework import serializers
 
@@ -111,6 +111,36 @@ class DirectoryClaimCreateSerializer(serializers.ModelSerializer):
     def create(self, validated_data: dict[str, object]) -> DirectoryClaim:
         request = self.context["request"]
         return DirectoryClaim.objects.create(claimant=request.user, **validated_data)
+
+
+class DirectoryClaimSerializer(serializers.ModelSerializer):
+    organization_slug = serializers.SlugField(source="organization.slug", read_only=True)
+    organization_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = DirectoryClaim
+        fields = [
+            "id",
+            "organization_slug",
+            "organization_name",
+            "evidence_url",
+            "message",
+            "status",
+            "created_at",
+            "decided_at",
+        ]
+        read_only_fields = fields
+
+    def get_organization_name(self, claim: DirectoryClaim) -> str:
+        organization = cast(Organization, claim.organization)
+        return organization.display_name or organization.legal_name
+
+
+class DirectoryClaimListResponseSerializer(serializers.Serializer):
+    count = serializers.IntegerField()
+    next = serializers.URLField(allow_null=True)
+    previous = serializers.URLField(allow_null=True)
+    results = DirectoryClaimSerializer(many=True)
 
 
 class DirectoryClaimConflictSerializer(serializers.Serializer):

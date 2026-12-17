@@ -178,6 +178,20 @@
     "signInRequired": "Connectez-vous avant d’envoyer une demande.",
     "unavailable": "Le service est momentanément indisponible. Réessayez plus tard.",
     "invalid": "La demande n’a pas pu être envoyée. Vérifiez les informations et réessayez.",
-    "loadError": "L’annuaire est momentanément indisponible. Réessayez plus tard."
+    "loadError": "L’annuaire est momentanément indisponible. Réessayez plus tard.",
+    "historyTitle": "Mes demandes de revendication",
+    "historyLoading": "Chargement de vos demandes…",
+    "historyError": "L’historique de vos demandes est momentanément indisponible.",
+    "historyEmpty": "Vous n’avez pas encore envoyé de demande de revendication.",
+    "historyStatus": "Statut",
+    "historySubmitted": "Envoyée le",
+    "historyDecision": "Décision le",
+    "historyPagination": "Pagination de vos demandes",
+    "historyPrevious": "Précédent",
+    "historyNext": "Suivant",
+    "historyPage": "Page",
+    "pending": "En attente",
+    "approved": "Approuvée",
+    "rejected": "Refusée"
   }
 }

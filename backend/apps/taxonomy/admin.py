@@ -1,9 +1,10 @@
 from django.contrib import admin
 
 from apps.taxonomy.models import Taxon, TaxonKind
+from config.admin import directory_admin_site
 
 
-@admin.register(TaxonKind)
+@admin.register(TaxonKind, site=directory_admin_site)
 class TaxonKindAdmin(admin.ModelAdmin):
     list_display = ["label_fr", "code", "is_active", "sort_order"]
     list_filter = ["is_active"]
@@ -14,7 +15,7 @@ class TaxonKindAdmin(admin.ModelAdmin):
         return ["code"] if obj else []
 
 
-@admin.register(Taxon)
+@admin.register(Taxon, site=directory_admin_site)
 class TaxonAdmin(admin.ModelAdmin):
     list_display = ["label_fr", "kind", "slug", "code", "is_active", "sort_order"]
     list_filter = ["kind", "is_active"]

@@ -6,9 +6,10 @@ from apps.directory.models import (
     DirectoryListing,
     Organization,
 )
+from config.admin import directory_admin_site
 
 
-@admin.register(Organization)
+@admin.register(Organization, site=directory_admin_site)
 class OrganizationAdmin(admin.ModelAdmin):
     list_display = ["legal_name", "country", "city", "verification_status"]
     list_filter = ["country", "verification_status"]
@@ -17,7 +18,7 @@ class OrganizationAdmin(admin.ModelAdmin):
     filter_horizontal = ["taxons"]
 
 
-@admin.register(DirectoryListing)
+@admin.register(DirectoryListing, site=directory_admin_site)
 class DirectoryListingAdmin(admin.ModelAdmin):
     list_display = ["organization", "status", "published_at", "updated_at"]
     list_filter = ["status"]
@@ -30,7 +31,7 @@ class DirectoryListingAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
 
-@admin.register(DirectoryClaim)
+@admin.register(DirectoryClaim, site=directory_admin_site)
 class DirectoryClaimAdmin(admin.ModelAdmin):
     list_display = ["organization", "claimant", "status", "created_at", "decided_at"]
     list_filter = ["status"]

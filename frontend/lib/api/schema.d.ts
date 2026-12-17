@@ -139,7 +139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: operations["v1_directory_claims_retrieve"];
         put?: never;
         post: operations["v1_directory_claims_create"];
         delete?: never;
@@ -258,6 +258,19 @@ export interface components {
         CsrfToken: {
             csrfToken: string;
         };
+        DirectoryClaim: {
+            readonly id: number;
+            readonly organization_slug: string;
+            readonly organization_name: string;
+            /** Format: uri */
+            readonly evidence_url: string;
+            readonly message: string;
+            readonly status: components["schemas"]["StatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly decided_at: string | null;
+        };
         DirectoryClaimConflict: {
             detail: string;
         };
@@ -265,6 +278,14 @@ export interface components {
             organization: string;
             evidence_url?: string;
             message?: string;
+        };
+        DirectoryClaimListResponse: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["DirectoryClaim"][];
         };
         DirectoryCountry: {
             code?: string;
@@ -378,6 +399,13 @@ export interface components {
             /** @default fr */
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
+        /**
+         * @description * `pending` - En attente
+         *     * `approved` - Approuvée
+         *     * `rejected` - Refusée
+         * @enum {string}
+         */
+        StatusEnum: "pending" | "approved" | "rejected";
         Taxon: {
             kind: string;
             readonly kind_label: string;
@@ -627,6 +655,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_directory_claims_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectoryClaimListResponse"];
+                };
             };
         };
     };

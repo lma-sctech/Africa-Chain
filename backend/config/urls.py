@@ -1,6 +1,5 @@
 from django.conf import settings
 from django.conf.urls.static import static
-from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path
 from django.views.generic.base import RedirectView
@@ -10,6 +9,7 @@ from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.api.v2.router import WagtailAPIRouter
 
 from config.api import PagePreviewAPIViewSet, PublicPagesAPIViewSet
+from config.admin import directory_admin_site
 
 api_router = WagtailAPIRouter("wagtailapi")
 api_router.register_endpoint("pages", PublicPagesAPIViewSet)
@@ -22,7 +22,7 @@ def health(request):
 
 urlpatterns = [
     path("health/", health, name="health"),
-    path("admin/", admin.site.urls),
+    path("admin/", directory_admin_site.urls),
     path("cms/", include(wagtailadmin_urls)),
     path("api/v1/directory/", include("apps.directory.api_urls")),
     path("api/v1/accounts/", include("apps.accounts.api_urls")),

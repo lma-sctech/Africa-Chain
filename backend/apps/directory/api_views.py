@@ -10,14 +10,17 @@ from drf_spectacular.utils import (
 from rest_framework import mixins, status, viewsets
 from rest_framework.generics import ListAPIView
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import PersonalMemberPermission, VerifiedMemberPermission
 from apps.directory.api_serializers import (
     LEGACY_TAXONOMY_SLUGS,
     DirectoryClaimConflictSerializer,
     DirectoryClaimCreateSerializer,
+    DirectoryClaimListResponseSerializer,
+    DirectoryClaimSerializer,
     DirectoryCountrySerializer,
     DirectoryListingSerializer,
     DirectoryTaxonomySerializer,
@@ -153,8 +156,33 @@ class DirectoryTaxonomyListView(ListAPIView):
         ).distinct()
 
 
-class DirectoryClaimCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+class DirectoryClaimView(APIView):
+    permission_classes = [PersonalMemberPermission]
+
+    def feature_enabled(self) -> bool:
+        return (
+            settings.PUBLIC_ACCOUNTS_ENABLED
+            and settings.DIRECTORY_PUBLIC_LISTINGS_ENABLED
+            and settings.DIRECTORY_CLAIMS_ENABLED
+        )
+
+    @extend_schema(responses={200: DirectoryClaimListResponseSerializer})
+    def get(self, request):
+        if not self.feature_enabled():
+            return Response(
+                {"detail": "L’historique des demandes est temporairement indisponible."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        queryset = (
+            DirectoryClaim.objects.filter(claimant=request.user)
+            .select_related("organization")
+            .order_by("-created_at", "-pk")
+        )
+        paginator = DirectoryPagination()
+        page = paginator.paginate_queryset(queryset, request, view=self)
+        data = DirectoryClaimSerializer(page, many=True).data
+        return paginator.get_paginated_response(data)
 
     @staticmethod
     def conflict_response():
@@ -175,7 +203,7 @@ class DirectoryClaimCreateView(APIView):
         },
     )
     def post(self, request):
-        if not (settings.DIRECTORY_PUBLIC_LISTINGS_ENABLED and settings.DIRECTORY_CLAIMS_ENABLED):
+        if not self.feature_enabled():
             return Response(
                 {"detail": "Les demandes de revendication sont temporairement désactivées."},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -206,3 +234,9 @@ class DirectoryClaimCreateView(APIView):
             DirectoryClaimCreateSerializer(claim).data,
             status=status.HTTP_201_CREATED,
         )
+
+    def get_permissions(self):
+        permission_class = (
+            VerifiedMemberPermission if self.request.method == "POST" else PersonalMemberPermission
+        )
+        return [permission_class()]

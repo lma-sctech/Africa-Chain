@@ -10,6 +10,7 @@ x-backend: &backend-common
     DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
     WAGTAILAPI_BASE_URL: ${WAGTAILAPI_BASE_URL:-http://localhost:8000}
     FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
+    PUBLIC_ACCOUNTS_ENABLED: ${PUBLIC_ACCOUNTS_ENABLED:-true}
     DIRECTORY_PUBLIC_LISTINGS_ENABLED: ${DIRECTORY_PUBLIC_LISTINGS_ENABLED:-false}
     DIRECTORY_CLAIMS_ENABLED: ${DIRECTORY_CLAIMS_ENABLED:-false}
     DATABASE_URL: postgres://${POSTGRES_USER:-africa_chain}:${POSTGRES_PASSWORD:-change-me-for-local-use}@db:5432/${POSTGRES_DB:-africa_chain}
@@ -64,6 +65,7 @@ services:
     command: >-
       sh -c "python manage.py migrate --noinput
       && python manage.py bootstrap_demo_page
+      && python manage.py configure_access_roles
       && python manage.py runserver 0.0.0.0:8000"
     healthcheck:
       test:
