@@ -1,26 +1,41 @@
-# Veille informationnelle et politique de sources
+# Politique éditoriale de provenance et de sources
 
-**Statut :** cadrage de capacité future. Ce document ne décrit pas une collecte en service et ne valide aucune source externe.
+**Statut :** règles de publication applicables au hub Africa-Chain. Ce document ne spécifie pas le moteur de collecte du projet externe et n’approuve aucune source particulière.
 
-## État vérifiable
+## Périmètre
 
-Le plan directeur reporte la collecte réelle jusqu’à la validation des parcours UI/API, des décisions requises et des autorisations relatives aux sources. L’audit du 11 décembre 2026 ne constate pas de registre de sources, de collecteurs, de provenance versionnée, de déduplication ni de file de revue intégrés au produit.
+Africa-Chain publie des contenus éditoriaux saisis et validés et importe manuellement les ressources, entrées de glossaire et données d’annuaire fournies par le propriétaire du projet. La collecte et le traitement automatisés relèvent d’un projet distinct, conformément à l’[ADR 0018](../04-decisions/adr/0018-frontiere-projet-collecte.md).
 
-Les anciennes notes « moteur de veille », « sources infos v1 » et « information agrégée » ont été supprimées comme documents obsolètes après examen. Elles comportaient des propositions, des exemples et des affirmations datées qui n’avaient pas été revalidés. Elles ne constituaient ni une liste de sources approuvées, ni un cahier des charges validé, ni une preuve d’implémentation.
+La perspective éditoriale peut couvrir l’Afrique et l’international, mais le périmètre produit initial et les données d’annuaire sont limités au Maroc.
 
-## Intention historique à arbitrer
+## Vérifications avant publication ou import
 
-Les notes antérieures proposent une chaîne allant de la collecte à la revue éditoriale, ainsi qu’une évaluation distincte de la fiabilité, de la pertinence et de l’importance. Cette intention peut guider le cadrage futur, mais aucune méthode de calcul, preuve explicative, source admissible ou interface de score n’est validée par ce document. Aucun score ne doit être affiché ou présenté comme une garantie avant décision produit et définition vérifiable de sa méthode.
+Pour chaque contenu ou ressource, conserver les informations applicables :
 
-## Principes à appliquer avant toute collecte
+- source et provenance identifiables ;
+- auteur, propriétaire ou organisme responsable, lorsque connu ;
+- date de publication ou de mise à jour et langue ;
+- droits de réutilisation et attribution à afficher ;
+- validation éditoriale et personne responsable ;
+- procédure de correction et de retrait.
 
-1. Inscrire chaque source candidate avec son propriétaire, son URL canonique, son type, sa méthode d’accès, la date de vérification et les conditions d’utilisation observées.
-2. Faire confirmer les droits, les limites d’accès, la conservation, l’attribution et les règles applicables avant d’automatiser la collecte.
-3. Distinguer métadonnées, extraits autorisés, contenu source et synthèse éditoriale ; éviter la republication non autorisée.
-4. Garder la provenance, la date de collecte, les transformations et les corrections.
-5. Faire valider humainement les contenus avant publication. Ne pas présenter un score comme garantie de vérité.
-6. Réévaluer périodiquement les sources et désactiver celles dont l’accès ou les conditions ont changé.
+Pour le glossaire et l’annuaire, documenter également l’origine des fichiers, leur date de réception, les champs importés, les règles de dédoublonnage et les corrections effectuées. Ne pas publier une fiche d’annuaire sur la seule base de sa présence dans un fichier ; appliquer les règles de vérification, d’autorisation, de modération et de retrait.
 
-## Porte de mise en œuvre
+## Règles éditoriales
 
-Créer un registre opérationnel seulement après clôture des décisions de sources et d’autorisations indiquées dans le [plan directeur](../05-suivi/PLAN_CONTINUITE_UI_SOCLE_BACKEND.md). Tant que cette porte n’est pas franchie, les listes historiques ne doivent pas alimenter les collecteurs ni le contenu public.
+1. Vérifier les droits, l’attribution et les conditions de publication avant de reproduire ou de résumer une source tierce.
+2. Distinguer clairement les faits sourcés, l’analyse éditoriale et les hypothèses.
+3. Ne pas présenter un score ou un classement comme une garantie de vérité ou de fiabilité.
+4. Faire relire les contenus avant publication ; vérifier langue, date, liens et cohérence géographique.
+5. Corriger ou retirer rapidement tout contenu dont la provenance, les droits ou l’exactitude sont contestés.
+6. Pour toute donnée personnelle, appliquer la politique de confidentialité et les règles de conservation approuvées avant import ou publication.
+
+## Intégration du projet externe
+
+Les règles de collecte, de traitement et de transport des données sont du ressort du projet externe. Avant toute intégration, les responsables des deux projets doivent convenir d’un contrat sur le schéma, les identifiants, la provenance, les droits, les états de validation, les mises à jour et retraits, la sécurité et la gestion des erreurs. Les données reçues ne sont pas publiées automatiquement dans Africa-Chain.
+
+## Références
+
+- [Vision produit et feuille de route V2](../01-produit/vision-et-feuille-de-route-v2.md)
+- [ADR 0018 — Frontière entre les projets](../04-decisions/adr/0018-frontiere-projet-collecte.md)
+- [Architecture actuelle et données observées](../02-architecture/architecture-et-donnees.md)

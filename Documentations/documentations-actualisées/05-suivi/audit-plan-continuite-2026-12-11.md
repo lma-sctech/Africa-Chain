@@ -1,5 +1,9 @@
 # Audit du plan de continuité — 11 décembre 2026
 
+**Statut : historique / remplacé pour le cadrage produit.** Cet audit décrit l’état vérifié le 11 décembre 2026. Ses questions sur le marché Q-01 et l’intégration de la collecte sont résolues par les décisions du 16 décembre 2026 et l’[ADR 0018](../04-decisions/adr/0018-frontiere-projet-collecte.md). Ne pas utiliser ses recommandations comme tâches actuelles ; conserver le document uniquement comme preuve datée de l’audit.
+
+> **Mise à jour après l’audit initial :** le tableau ci-dessous conserve l’état constaté avant le lot d’implémentation décrit dans la section « Avancement du lot d’implémentation » à la fin du document. Pour l’état courant du worktree, lire cette mise à jour ; les constats historiques ne décrivent pas les fichiers modifiés depuis.
+
 ## Conclusion
 
 **Le plan n’est pas entièrement réalisé.** Le socle technique, les parcours publics principaux, les garde-fous de l’annuaire et les contrôles logiciels sont présents et vérifiés localement. Les étapes A à D restent partielles ; la porte E (acceptation UI/API avant collecte) n’est pas validée. F, G et H ne sont pas implémentées, ce qui est cohérent avec leurs prérequis encore ouverts.
@@ -61,3 +65,15 @@ Le plan indique que Q-01 reste provisoire et qu’aucun pays n’est actif (§2.
 3. Faire valider la spécification produit/visuelle B et terminer les rôles, règles de données et parcours C nécessaires au périmètre retenu.
 4. Compléter les filtres et destinations UI retenus, puis les parcours E2E, RTL, accessibilité et relecture fr/en/ar.
 5. Faire prononcer et consigner la porte E avant d’ouvrir F. G et H restent conditionnelles à leurs décisions propres.
+
+## Avancement du lot d’implémentation — 11 décembre 2026
+
+À la suite des arbitrages du porteur, les éléments suivants ont été ajoutés au worktree local :
+
+- **Comptes V1 techniques :** inscription avec compte inactif jusqu’à vérification e-mail, vérification à jeton à usage unique, connexion par identifiant ou e-mail, sessions Django, profil minimal avec préférence de langue, déconnexion et réinitialisation du mot de passe. Les endpoints sont limités en débit ; les réponses de demande de vérification/réinitialisation réduisent l’énumération des comptes. L’activation publique est désactivée par défaut hors `DEBUG`.
+- **BFF Next.js :** les pages navigateur passent par des routes same-origin allowlistées ; les mutations obtiennent un jeton CSRF et relaient les cookies de session sans exposer une URL backend au navigateur.
+- **Revendiquer une fiche :** le détail annuaire mène au formulaire protégé par session. L’interface distingue succès créé, conflit, refus et service fermé ; elle ne crée pas de compte ni de fiche et n’invente pas de validation de propriété.
+- **Filtres CMS :** les listes proposent le filtre de thème alimenté par la taxonomie API et le conservent avec la pagination.
+- **Garde de périmètre :** aucun persona, consentement facultatif, texte légal, export/suppression, fiche d’entreprise ou contenu tiers n’a été fabriqué. L’activation et ces règles restent à arbitrer.
+- **Vérifications locales rejouées :** migration `accounts.0001_initial` appliquée ; `pytest` backend : 44 tests passés ; `mypy config apps` : 63 fichiers sans erreur ; vérification `makemigrations --check` : aucune migration manquante ; lint, contrôle CSS logique et TypeScript frontend passés ; suite frontend : 57 tests sur 15 fichiers passés ; E2E Playwright : **2 tests passés**, dont le cycle complet inscription → vérification → connexion e-mail → profil/langue → déconnexion → réinitialisation → connexion par identifiant, plus axe sur la connexion arabe sans violation. La première exécution E2E avait révélé des défauts de contraste et de libellé accessibles, l’origine Compose non approuvée par CSRF et une soumission native GET pouvant exposer des champs dans l’URL ; ces points sont corrigés et couverts par le contrôle rejoué.
+- **Limites :** ces changements sont encore un worktree local non attribué à un commit candidat ; aucune CI GitHub, revue humaine, publication d’image ou validation visuelle par le porteur n’est revendiquée. La porte E reste ouverte pour les E2E CMS/annuaire/aperçu, la revue responsive/RTL et accessibilité complète, la relecture linguistique et l’acceptation produit.

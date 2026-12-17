@@ -26,16 +26,16 @@ Option 2, sous les conditions suivantes.
 
 | Décision | Valeur par défaut | Où elle se règle |
 | --- | --- | --- |
-| Q-01 marché | Maroc seul | Taxon pays : seul `MA` est actif |
+| Q-01 marché | Maroc confirmé comme marché de départ le 11/12/2026 | Taxon pays : `MA` reste actif ; cela n’active pas les fiches publiques de l’annuaire |
 | Q-18 / T-10 langues | Français rempli ; arabe et anglais structurés, à relire | Langues actives via configuration ; traductions dans `messages/`, libellés `label_ar` et `label_en` |
-| Q-03 personas | P1 à P8 tous actifs | Taxon persona, champ `is_active` |
-| Q-07 règle de reprise | « Titre et lien » pour toutes les sources | Réglage éditable `Source.reuse_rule`, pas une constante applicative |
-| Q-02 rythme éditorial | Hebdomadaire | Réglage `NEWSLETTER_RHYTHM` |
-| Q-08 seuils | Aucun seuil ; indicateurs bruts | Table `Threshold`, vide |
+| Q-03/Q-04 personas | Aucun persona actif ; parcours génériques. Personnalisation et segmentation différées jusqu’à décision explicite. | Ne pas créer ni activer de taxonomie/persona par défaut. |
+| Q-07 règle de reprise | Aucune collecte/reprise de contenu tiers autorisée par le présent plan. Les droits et conditions doivent être établis source par source avant ingestion. | Aucun collecteur ou règle « titre et lien » activé par défaut. |
+| Q-02 rythme éditorial | Non décidé ; aucune newsletter ni cadence publique. | Aucun réglage de cadence activé. |
+| Q-08 seuils | Non décidé et sans usage actuel ; aucun indicateur de performance n’est publié. | Aucun seuil ni donnée de mesure préchargés. |
 | Q-21 nom | Africa-Chain, retenu comme nom de projet et de dépôt le 11/12/2026 | Nom centralisé dans les réglages ; domaine et identité visuelle restent à valider |
-| T-04 hébergement | Aucun ; stockage S3 simulé par MinIO en local | Configuration d’environnement ; MinIO reste local |
-| T-05 mesure | Plausible, désactivé sans domaine configuré | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` |
-| T-06 e-mail | SMTP (Mailpit) en local derrière une interface de prestataire | Configuration d’environnement et `newsletter/providers.py` |
+| T-04 hébergement | Non décidé ; aucun hébergement de production ni stockage objet retenu. | À décider avant un déploiement ; Mailpit est un outil local de capture d’e-mails. |
+| T-05 mesure | Non décidée ; aucun outil d’analytics produit configuré. | Ne pas ajouter de mesure avant décision et règles de données. |
+| T-06 e-mail | Aucun prestataire d’envoi de production choisi. Mailpit sert uniquement au développement/test. | À configurer après choix du prestataire et validation des finalités. |
 | T-07 IA | Option A : pas d'IA en V1.0 | — |
 | T-08 score | Option A : provenance et palier, aucun chiffre affiché | Composant `FicheProvenance` |
 
@@ -49,10 +49,10 @@ Option 2, sous les conditions suivantes.
 - À la date de cet ADR, `claude-engineering/`, `Documentations/` et `maquette-v2/`
   ne sont pas modifiés par les lots autorisés ici.
 
-## État d'implémentation vérifié le 10/12/2026
+## État d'implémentation vérifié le 11/12/2026
 
-Cet ADR consigne les décisions et valeurs de configuration cibles ; il ne constitue pas
-une preuve que chaque composant est déjà livré. Dans le dépôt examiné à cette date,
+Cet ADR consigne les décisions confirmées et les garde-fous ; les options encore ouvertes
+ne valent pas approbation de valeurs métier. Il ne constitue pas une preuve que chaque composant est livré. Dans le dépôt examiné à cette date,
 `docker-compose.yml` ne déclare pas MinIO, et les chemins `newsletter/providers.py` et
 `FicheProvenance` ne sont pas présents dans le code applicatif. Plausible n'est pas
 configuré dans le frontend observé. Ces éléments restent des travaux à réaliser avant
