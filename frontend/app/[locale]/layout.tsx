@@ -75,6 +75,7 @@ export default async function LocaleLayout({
           {t("common.skipToContent")}
         </a>
         <SiteHeader
+          homeLabel={t("site.home")}
           languageLabel={t("home.language")}
           locale={locale}
           menuLabel={t("site.menu")}
