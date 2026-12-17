@@ -18,7 +18,9 @@ describe("SiteHeader", () => {
       />,
     );
 
-    const home = screen.getByRole("link", { name: `${siteConfig.name}, retour à l’accueil` });
+    const home = screen.getByRole("link", {
+      name: `${siteConfig.name}, Connect · Inform · Facilitate, retour à l’accueil`,
+    });
     expect(home).toHaveAttribute("href", "/en");
     expect(screen.getByText(siteConfig.name)).toBeInTheDocument();
     expect(screen.getByText("Connect · Inform · Facilitate")).toBeInTheDocument();
