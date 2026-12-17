@@ -90,7 +90,9 @@
     "loading": "Loading content…",
     "imageUnavailable": "The image is temporarily unavailable.",
     "imageCredit": "Image credit",
-    "loadError": "This section is temporarily unavailable. Please try again later."
+    "loadError": "This section is temporarily unavailable. Please try again later.",
+    "themeLabel": "Theme",
+    "allThemes": "All themes"
   },
   "directory": {
     "home": "Back to home",

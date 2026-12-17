@@ -95,6 +95,15 @@ describe("Wagtail page client", () => {
     expect(url.searchParams.get("search")).toBe("transport");
   });
 
+  it("passes the selected CMS theme filter to the Wagtail API", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ meta: { total_count: 0 }, items: [] }));
+
+    await loadContentCollection("regulations", "fr", 1, 12, "port", "commerce");
+
+    expect(firstRequestedUrl().searchParams.get("search")).toBe("port");
+    expect(firstRequestedUrl().searchParams.get("theme")).toBe("commerce");
+  });
+
   it("loads the last available page when the requested page is out of range", async () => {
     fetchMock.mockResolvedValueOnce(
       jsonResponse({ meta: { total_count: 13 }, items: [] }),

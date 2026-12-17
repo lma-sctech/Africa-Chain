@@ -16,6 +16,8 @@ type ContentListLabels = {
   searchLabel: string;
   searchPlaceholder: string;
   searchButton: string;
+  themeLabel: string;
+  allThemes: string;
   imageUnavailable: string;
   imageCredit: string;
   source: string;
@@ -128,6 +130,8 @@ export function ContentListPage({
   section,
   title,
   query,
+  theme = "",
+  themes = [],
 }: {
   collection: PaginatedContentCollection | null;
   labels: ContentListLabels;
@@ -135,6 +139,8 @@ export function ContentListPage({
   section: ContentSectionKey;
   title: string;
   query: string;
+  theme?: string;
+  themes?: Array<{ slug: string; label: string }>;
 }) {
   const sectionPath = `/${locale}/${getContentSectionSlug(section, locale)}`;
   const pageCount = collection
@@ -146,6 +152,7 @@ export function ContentListPage({
     if (query) {
       params.set("q", query);
     }
+    if (theme) params.set("theme", theme);
     params.set("page", String(page));
     return `${sectionPath}?${params.toString()}`;
   }
@@ -171,7 +178,7 @@ export function ContentListPage({
 
         <form
           action={sectionPath}
-          className="flex flex-col gap-3 rounded-card border border-line bg-white p-4 shadow-card sm:flex-row"
+          className="grid gap-3 rounded-card border border-line bg-white p-4 shadow-card sm:grid-cols-[minmax(0,1fr)_minmax(12rem,auto)_auto]"
           role="search"
         >
           <label className="sr-only" htmlFor="content-list-query">
@@ -185,6 +192,20 @@ export function ContentListPage({
             placeholder={labels.searchPlaceholder}
             type="search"
           />
+          {themes.length > 0 ? (
+            <div className="grid gap-1">
+              <label className="sr-only" htmlFor="content-list-theme">{labels.themeLabel}</label>
+              <select
+                className="min-h-12 rounded-lg border border-line bg-white px-3"
+                defaultValue={theme}
+                id="content-list-theme"
+                name="theme"
+              >
+                <option value="">{labels.allThemes}</option>
+                {themes.map((item) => <option key={item.slug} value={item.slug}>{item.label}</option>)}
+              </select>
+            </div>
+          ) : null}
           <button
             className="btn-primary min-h-12 rounded-lg px-6 font-semibold"
             type="submit"
@@ -199,7 +220,7 @@ export function ContentListPage({
           </p>
         ) : collection.items.length === 0 ? (
           <p className="rounded-card border border-dashed border-line bg-white p-5 text-muted">
-            {query ? labels.noResults : labels.empty}
+            {query || theme ? labels.noResults : labels.empty}
           </p>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

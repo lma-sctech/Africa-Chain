@@ -56,6 +56,8 @@ export type PaginatedContentCollection = {
   pageSize: number;
 };
 
+export type ContentTaxonOption = { slug: string; label: string };
+
 export type HomeContent = {
   regulations: ContentCollection;
   resources: ContentCollection;
@@ -315,6 +317,7 @@ export async function loadContentCollection(
   requestedPage: number,
   pageSize = 12,
   searchQuery = "",
+  theme = "",
 ): Promise<PaginatedContentCollection> {
   const { type, fields, order, upcoming } = sectionQueries[section];
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0
@@ -355,11 +358,14 @@ export async function loadContentCollection(
   if (searchQuery) {
     params.set("search", searchQuery);
   }
+  if (theme) {
+    params.set("theme", theme);
+  }
   const result = await getContentPagesResult(params);
   const pageCount = Math.ceil(result.totalCount / pageSize);
 
   if (pageCount > 0 && page > pageCount) {
-    return loadContentCollection(section, locale, pageCount, pageSize, searchQuery);
+    return loadContentCollection(section, locale, pageCount, pageSize, searchQuery, theme);
   }
 
   return {
@@ -368,6 +374,25 @@ export async function loadContentCollection(
     page,
     pageSize,
   };
+}
+
+export async function loadContentThemeOptions(locale: string): Promise<ContentTaxonOption[]> {
+  const params = new URLSearchParams({ kind: "theme", locale, page_size: "100" });
+  const response = await fetch(`${getApiUrl()}/api/v1/taxonomy/taxa/?${params.toString()}`, {
+    cache: "no-store",
+    signal: requestTimeout(),
+  });
+  if (!response.ok) throw new WagtailApiError(response.status);
+  const payload: unknown = await response.json();
+  if (!isRecord(payload) || !Array.isArray(payload.results)) {
+    throw new Error("L’API de taxonomie a renvoyé une liste invalide.");
+  }
+  return payload.results.flatMap((item): ContentTaxonOption[] => {
+    if (!isRecord(item) || typeof item.slug !== "string" || typeof item.label !== "string") {
+      return [];
+    }
+    return [{ slug: item.slug, label: item.label }];
+  });
 }
 
 export async function searchContentPages(
