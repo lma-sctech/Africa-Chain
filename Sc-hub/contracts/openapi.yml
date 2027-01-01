@@ -1,0 +1,1344 @@
+openapi: 3.0.3
+info:
+  title: SC-Hub
+  version: '1.0'
+paths:
+  /api/v1/campaigns:
+    post:
+      operationId: campaigns
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/campaigns/{id}/{action}:
+    post:
+      operationId: change
+      parameters:
+      - in: path
+        name: action
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/campaigns/preview:
+    post:
+      operationId: preview
+      tags:
+      - campaigns
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/dashboard:
+    get:
+      operationId: dashboard
+      tags:
+      - dashboard
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/infrastructure/status:
+    get:
+      operationId: infrastructure
+      tags:
+      - infrastructure
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/infrastructure/verify:
+    post:
+      operationId: verify_privacy
+      tags:
+      - infrastructure
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/publications/reading:
+    post:
+      operationId: reading
+      tags:
+      - publications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/runner/{action}:
+    post:
+      operationId: runner
+      parameters:
+      - in: path
+        name: action
+        schema:
+          type: string
+        required: true
+      tags:
+      - runner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/schedules:
+    post:
+      operationId: schedules
+      tags:
+      - schedules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/session:
+    get:
+      operationId: session_retrieve
+      tags:
+      - session
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: session_create
+      tags:
+      - session
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: session_destroy
+      tags:
+      - session
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/sources/{id}/research:
+    get:
+      operationId: sources_research_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
+          description: ''
+    patch:
+      operationId: sources_research_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCorrection'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCorrection'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCorrection'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
+          description: ''
+  /api/v1/sources/{id}/research/review:
+    post:
+      operationId: sources_research_review_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
+          description: ''
+  /api/v1/sources/catalogue:
+    get:
+      operationId: sources_catalogue_list
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SiteForm'
+          description: ''
+    post:
+      operationId: sources_catalogue_create
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteForm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SiteForm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SiteForm'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteForm'
+          description: ''
+  /api/v1/sources/feed-url:
+    post:
+      operationId: start_feed_review
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+          description: ''
+  /api/v1/sources/feed-url/{ticket}:
+    get:
+      operationId: get_feed_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedReviewStatus'
+          description: ''
+  /api/v1/sources/html-review:
+    post:
+      operationId: start_html_review
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+          description: ''
+  /api/v1/sources/html-review/{ticket}:
+    get:
+      operationId: get_html_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewStatus'
+          description: ''
+    post:
+      operationId: confirm_html_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteForm'
+          description: ''
+  /api/v1/sources/qualification:
+    post:
+      operationId: sources_qualification_create
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Review'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Review'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/sources/research/summary:
+    get:
+      operationId: sources_research_summary_retrieve
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/sources/simulate:
+    post:
+      operationId: sources_simulate_create
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sample'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sample'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sample'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/sources/validate-feed:
+    post:
+      operationId: sources_validate_feed_create
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedSample'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteForm'
+          description: ''
+components:
+  schemas:
+    Channel:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/ChannelKindEnum'
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 700
+          - type: string
+            maxLength: 0
+        detail:
+          type: string
+          maxLength: 450
+      required:
+      - detail
+      - kind
+      - status
+      - url
+    ChannelKindEnum:
+      enum:
+      - RSS
+      - Atom
+      - API
+      - HTML
+      - Fichiers
+      type: string
+      description: |-
+        * `RSS` - RSS
+        * `Atom` - Atom
+        * `API` - API
+        * `HTML` - HTML
+        * `Fichiers` - Fichiers
+    CompatibilityEnum:
+      enum:
+      - Non testée
+      - À qualifier
+      - Validée
+      - Incompatible
+      type: string
+      description: |-
+        * `Non testée` - Non testée
+        * `À qualifier` - À qualifier
+        * `Validée` - Validée
+        * `Incompatible` - Incompatible
+    Decision:
+      type: object
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+        review:
+          $ref: '#/components/schemas/ReviewEnum'
+        comment:
+          type: string
+          maxLength: 1000
+      required:
+      - comment
+      - review
+      - revision
+    Dossier:
+      type: object
+      properties:
+        checked:
+          type: string
+          format: date
+        publisher:
+          type: string
+          maxLength: 180
+        category:
+          type: string
+          maxLength: 120
+        zone:
+          type: string
+          maxLength: 100
+        priority:
+          $ref: '#/components/schemas/DossierPriorityEnum'
+        relevance:
+          $ref: '#/components/schemas/RelevanceEnum'
+        focus:
+          type: string
+          maxLength: 600
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Topic'
+        channels:
+          type: array
+          items:
+            $ref: '#/components/schemas/Channel'
+        rights:
+          type: object
+          additionalProperties:
+            enum:
+            - À confirmer
+            - Autorisé
+            - Restreint
+            - Interdit
+            type: string
+            description: |-
+              * `À confirmer` - À confirmer
+              * `Autorisé` - Autorisé
+              * `Restreint` - Restreint
+              * `Interdit` - Interdit
+        permissions:
+          type: object
+          additionalProperties:
+            enum:
+            - À confirmer
+            - Autorisé
+            - Restreint
+            - Interdit
+            type: string
+            description: |-
+              * `À confirmer` - À confirmer
+              * `Autorisé` - Autorisé
+              * `Restreint` - Restreint
+              * `Interdit` - Interdit
+        rationale:
+          type: string
+          maxLength: 1000
+        limits:
+          type: string
+          maxLength: 500
+        proposal:
+          type: string
+          maxLength: 300
+        question:
+          type: string
+          maxLength: 700
+        refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+        compatibility:
+          $ref: '#/components/schemas/CompatibilityEnum'
+      required:
+      - category
+      - channels
+      - checked
+      - compatibility
+      - focus
+      - limits
+      - permissions
+      - priority
+      - proposal
+      - publisher
+      - question
+      - rationale
+      - refs
+      - relevance
+      - rights
+      - topics
+      - zone
+    DossierPriorityEnum:
+      enum:
+      - P1
+      - P2
+      - P3
+      type: string
+      description: |-
+        * `P1` - P1
+        * `P2` - P2
+        * `P3` - P3
+    Evidence:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 120
+        url:
+          type: string
+          format: uri
+          maxLength: 700
+        note:
+          type: string
+          maxLength: 600
+      required:
+      - label
+      - note
+      - url
+    FamilyEnum:
+      enum:
+      - Actualités
+      - Communiqués
+      - Rapports
+      - Données
+      type: string
+      description: |-
+        * `Actualités` - Actualités
+        * `Communiqués` - Communiqués
+        * `Rapports` - Rapports
+        * `Données` - Données
+    FeedRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        version:
+          type: integer
+          minimum: 1
+        source_url:
+          type: string
+          maxLength: 1100
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+      - id
+      - source_url
+      - updated
+      - version
+    FeedReviewStatus:
+      type: object
+      properties:
+        state:
+          type: string
+        step:
+          type: integer
+        error:
+          type: string
+        site:
+          $ref: '#/components/schemas/SiteForm'
+      required:
+      - state
+    FeedSample:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        version:
+          type: integer
+          minimum: 1
+        source_url:
+          type: string
+          maxLength: 1100
+        xml:
+          type: string
+          maxLength: 524288
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+      - id
+      - source_url
+      - updated
+      - version
+      - xml
+    FormatEnum:
+      enum:
+      - html
+      - rss
+      - atom
+      type: string
+      description: |-
+        * `html` - html
+        * `rss` - rss
+        * `atom` - atom
+    HTMLReviewRequest:
+      oneOf:
+      - $ref: '#/components/schemas/HTMLSample'
+      - $ref: '#/components/schemas/URLRequest'
+    HTMLSample:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        article:
+          type: string
+          maxLength: 700
+        confirmed:
+          type: boolean
+        listing:
+          type: string
+          maxLength: 60000
+        detail:
+          type: string
+          maxLength: 60000
+      required:
+      - article
+      - confirmed
+      - detail
+      - id
+      - listing
+      - updated
+    ModeEnum:
+      enum:
+      - url
+      type: string
+      description: '* `url` - url'
+    PatchedCorrection:
+      type: object
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+        changes:
+          type: object
+          additionalProperties: {}
+    Record:
+      type: object
+      properties:
+        revision:
+          type: integer
+        document:
+          $ref: '#/components/schemas/Dossier'
+        edited:
+          type: array
+          items:
+            type: string
+        review:
+          type: string
+        reviewed:
+          type: string
+          format: date-time
+          nullable: true
+        comment:
+          type: string
+      required:
+      - comment
+      - document
+      - edited
+      - review
+      - reviewed
+      - revision
+    RelevanceEnum:
+      enum:
+      - Haute
+      - Moyenne
+      - Faible
+      type: string
+      description: |-
+        * `Haute` - Haute
+        * `Moyenne` - Moyenne
+        * `Faible` - Faible
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+        rights:
+          $ref: '#/components/schemas/RightsEnum'
+        confirmed:
+          type: boolean
+          default: false
+        evidence:
+          type: string
+          default: ''
+          maxLength: 500
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+      required:
+      - id
+      - rights
+      - sections
+      - updated
+    ReviewConfirmation:
+      type: object
+      properties:
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+    ReviewEnum:
+      enum:
+      - reviewed
+      - revise
+      - pending
+      type: string
+      description: |-
+        * `reviewed` - reviewed
+        * `revise` - revise
+        * `pending` - pending
+    ReviewStatus:
+      type: object
+      properties:
+        state:
+          type: string
+        error:
+          type: string
+        plan:
+          type: object
+          additionalProperties: {}
+      required:
+      - state
+    ReviewTicket:
+      type: object
+      properties:
+        ticket:
+          type: string
+          format: uuid
+      required:
+      - ticket
+    RightsEnum:
+      enum:
+      - pending
+      - allowed
+      - denied
+      type: string
+      description: |-
+        * `pending` - pending
+        * `allowed` - allowed
+        * `denied` - denied
+    Sample:
+      type: object
+      properties:
+        site_id:
+          type: integer
+          minimum: 1
+        section:
+          $ref: '#/components/schemas/Section'
+        listing:
+          type: string
+          maxLength: 60000
+        detail:
+          type: string
+          maxLength: 60000
+      required:
+      - detail
+      - listing
+      - section
+    Section:
+      type: object
+      properties:
+        format:
+          $ref: '#/components/schemas/FormatEnum'
+        article_root:
+          type: string
+          maxLength: 400
+        name:
+          type: string
+          maxLength: 80
+        path:
+          type: string
+          maxLength: 400
+        links:
+          type: string
+          default: ''
+          maxLength: 160
+        title:
+          type: string
+          default: ''
+          maxLength: 160
+        date:
+          type: string
+          default: ''
+          maxLength: 160
+        next_page:
+          type: string
+          default: ''
+          maxLength: 160
+        excerpt:
+          type: string
+          default: ''
+          maxLength: 160
+      required:
+      - name
+      - path
+    SiteForm:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        research:
+          allOf:
+          - $ref: '#/components/schemas/Summary'
+          nullable: true
+          readOnly: true
+        blockers:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        url:
+          type: string
+          maxLength: 700
+        pages:
+          type: integer
+          maximum: 500
+          minimum: 1
+        delay:
+          type: integer
+          maximum: 86400
+          minimum: 1
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/SiteFormLanguagesEnum'
+          maxItems: 3
+        name:
+          type: string
+          maxLength: 100
+        publisher:
+          type: string
+          maxLength: 120
+        group:
+          type: string
+          maxLength: 40
+        kind:
+          $ref: '#/components/schemas/SiteFormKindEnum'
+        priority:
+          $ref: '#/components/schemas/SiteFormPriorityEnum'
+        notes:
+          type: string
+          maxLength: 500
+        excerpt:
+          type: boolean
+        archived:
+          type: boolean
+        qualification:
+          readOnly: true
+        updated:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - blockers
+      - delay
+      - group
+      - id
+      - kind
+      - languages
+      - name
+      - pages
+      - priority
+      - qualification
+      - research
+      - updated
+      - url
+    SiteFormKindEnum:
+      enum:
+      - news
+      - press
+      - both
+      type: string
+      description: |-
+        * `news` - News
+        * `press` - Press
+        * `both` - Both
+    SiteFormLanguagesEnum:
+      enum:
+      - fr
+      - ar
+      - en
+      type: string
+      description: |-
+        * `fr` - fr
+        * `ar` - ar
+        * `en` - en
+    SiteFormPriorityEnum:
+      enum:
+      - high
+      - normal
+      - low
+      type: string
+      description: |-
+        * `high` - High
+        * `normal` - Normal
+        * `low` - Low
+    StatusEnum:
+      enum:
+      - Documenté
+      - Identifié
+      - Accès restreint
+      - Non trouvé
+      - À confirmer
+      type: string
+      description: |-
+        * `Documenté` - Documenté
+        * `Identifié` - Identifié
+        * `Accès restreint` - Accès restreint
+        * `Non trouvé` - Non trouvé
+        * `À confirmer` - À confirmer
+    Summary:
+      type: object
+      properties:
+        priority:
+          type: string
+        languages:
+          type: array
+          items:
+            type: string
+        channels:
+          type: array
+          items:
+            type: string
+        internal:
+          type: string
+        public:
+          type: string
+        compatibility:
+          type: string
+        review:
+          type: string
+        pending:
+          type: boolean
+        documented:
+          type: boolean
+      required:
+      - channels
+      - compatibility
+      - documented
+      - internal
+      - languages
+      - pending
+      - priority
+      - public
+      - review
+    Topic:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 140
+        family:
+          $ref: '#/components/schemas/FamilyEnum'
+        url:
+          type: string
+          format: uri
+          maxLength: 700
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicLanguagesEnum'
+          maxItems: 3
+        frequency:
+          type: string
+          maxLength: 180
+        access:
+          type: string
+          maxLength: 220
+      required:
+      - access
+      - family
+      - frequency
+      - label
+      - languages
+      - url
+    TopicLanguagesEnum:
+      enum:
+      - FR
+      - AR
+      - EN
+      type: string
+      description: |-
+        * `FR` - FR
+        * `AR` - AR
+        * `EN` - EN
+    URLRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        article:
+          type: string
+          maxLength: 700
+        confirmed:
+          type: boolean
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        version:
+          type: integer
+          minimum: 1
+      required:
+      - article
+      - confirmed
+      - id
+      - mode
+      - updated
+      - version
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: schub_session

@@ -1,0 +1,5 @@
+EDITOR_GROUP_NAME = "Africa-Chain — Rédacteur"
+PUBLISHER_GROUP_NAME = "Africa-Chain — Éditeur-publicateur"
+DIRECTORY_REVIEWER_GROUP_NAME = "Africa-Chain — Revue annuaire"
+EDITORIAL_WORKFLOW_NAME = "Africa-Chain — Validation éditoriale"
+EDITORIAL_TASK_NAME = "Validation par un éditeur-publicateur"

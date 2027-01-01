@@ -1,0 +1,20 @@
+.metrics,.facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:12px 0}
+.catalog .metrics button,.catalog .research nav button{background:#edf4f2;color:#225046;font-size:13px;margin:0;padding:10px;text-align:left}
+.catalog [aria-pressed=true][aria-pressed=true]{background:#075747;color:white}
+.metrics strong{display:block;font-size:23px}
+.catalog .facets select{margin:0;min-width:0;font-size:13px;padding:8px;width:100%}
+.siteList{max-height:62vh;overflow:auto;scrollbar-gutter:stable}
+.catalog .siteList small{display:block;margin-top:4px}
+dialog.research{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(740px,100%);max-width:100%;padding:0 20px;border:0;color:#163c35;overflow-wrap:anywhere}
+.research::backdrop{background:#092a3080}
+.research header,.research footer{display:block;position:sticky;top:0;background:white;padding:14px 0;z-index:1;border-bottom:1px solid #d3e3dd}
+.research header>button{float:right}
+.research footer{bottom:0;top:auto;border-top:1px solid #d3e3dd}
+.research nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.research fieldset{border:0;min-width:0;margin:0;padding:0}
+.research section{border:1px solid #d3e3dd;padding:12px;margin:12px 0;border-radius:10px}
+.catalog .research label{display:grid;grid-template-columns:30% minmax(0,1fr);gap:8px;font-size:15px;line-height:1.45;margin:0;padding:10px 0;border-bottom:1px solid #edf4f2;font-weight:400}
+.research label span{color:#536f68;font-size:14px}
+.research a{color:#03685d}
+.research textarea,.research select{max-width:100%;width:100%;margin:0}
+@media(max-width:540px){.catalog .research label{display:block}.catalog .research label span{display:block}.research header{position:static}.siteList{max-height:none}}

@@ -1,0 +1,42 @@
+name: sc-hub-atlas
+services:
+  scrapy:
+    profiles: [scrapy]
+    image: sc-hub-runner:catalogue-v2
+    pull_policy: never
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    volumes:
+      - ./tests/runner_v2.py:/app/runner_v2.py:ro
+      - ./tests/bench.py:/app/bench.py:ro
+    command: ["python", "runner_v2.py"]
+  db:
+    image: postgres:17-alpine
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [atlas]
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_DB: hub
+      POSTGRES_PASSWORD: ephemeral-atlas
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hub"]
+      interval: 2s
+      retries: 20
+  tests:
+    build:
+      context: ./backend
+      target: tests
+    networks: [atlas]
+    environment:
+      POSTGRES_PASSWORD: ephemeral-atlas
+      SECRET_KEY: isolated-tests-only
+      RUNNER_TOKEN: isolated-tests-only
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "manage.py", "test", "hub"]
+networks:
+  atlas:
+    internal: true

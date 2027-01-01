@@ -1,0 +1,37 @@
+name: sc-hub-transport-test
+services:
+  db:
+    extends: {file: compose.atlas.yaml, service: db}
+  integration:
+    extends: {file: compose.atlas.yaml, service: tests}
+    user: "65532:65532"
+    environment:
+      PYTHONPATH: /app:/app/hub
+    volumes:
+      - ./runner/reader.py:/app/reader.py:ro
+      - ./runner/private_link.py:/app/private_link.py:ro
+      - ./tests/transport_api.py:/app/transport_api.py:ro
+      - bus:/bus
+    command: ["python", "manage.py", "test", "transport_api", "-v", "1"]
+  agent:
+    image: sc-hub-runner:catalogue-v2
+    pull_policy: never
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    volumes:
+      - bus:/links:ro
+      - bus:/catalogue:ro
+      - ./tests/transport_worker.py:/app/transport_worker.py:ro
+    command: ["python", "-u", "transport_worker.py"]
+networks:
+  atlas:
+    internal: true
+volumes:
+  bus:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "uid=65532,gid=65532,mode=0700,size=1m"

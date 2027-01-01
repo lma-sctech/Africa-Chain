@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://africa-chain.example/schemas/article-import-1.0.0.json",
+  "title": "SC-Hub-1 article import request",
+  "description": "Proposed, not implemented. Limits and legal policy require approval before use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "external_id",
+    "version",
+    "source",
+    "content",
+    "collection",
+    "extraction",
+    "keywords",
+    "categories",
+    "documents",
+    "rights"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "external_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "content": {
+      "$ref": "#/$defs/content"
+    },
+    "collection": {
+      "$ref": "#/$defs/collection"
+    },
+    "extraction": {
+      "$ref": "#/$defs/extraction"
+    },
+    "keywords": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/keyword"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    },
+    "rights": {
+      "$ref": "#/$defs/rights"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "original_locale": { "type": "string", "maxLength": 35 },
+        "source_timezone": { "type": "string", "maxLength": 80 },
+        "canonicalization_version": { "type": "string", "maxLength": 80 },
+        "source_record_id": { "type": "string", "maxLength": 200 }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "canonical_url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "maxLength": 2048
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "subtitle",
+        "body",
+        "summary",
+        "author",
+        "publisher",
+        "section",
+        "language",
+        "content_type",
+        "published_at",
+        "modified_at",
+        "content_sha256"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "subtitle": {
+          "type": ["string", "null"],
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000,
+          "description": "Plain text only; proposed bound, subject to capacity and rights approval."
+        },
+        "summary": {
+          "type": ["string", "null"],
+          "maxLength": 10000
+        },
+        "author": {
+          "type": ["string", "null"],
+          "maxLength": 255
+        },
+        "publisher": {
+          "type": ["string", "null"],
+          "maxLength": 255
+        },
+        "section": {
+          "type": ["string", "null"],
+          "maxLength": 255
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+          "description": "BCP 47-like code. Wagtail conversion is currently configured only for fr, en and ar."
+        },
+        "content_type": {
+          "type": "string",
+          "enum": ["article", "press_release", "report", "regulatory_notice", "other"]
+        },
+        "published_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "modified_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["job_id", "collected_at"],
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "model",
+        "prompt_version",
+        "generated_at",
+        "confidence",
+        "quality_flags"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "model": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        },
+        "prompt_version": {
+          "type": ["string", "null"],
+          "maxLength": 100
+        },
+        "generated_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quality_flags": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "keyword": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "origin", "confidence"],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["source", "llm"]
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "origin", "taxonomy_kind", "term_slug", "confidence"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["source", "llm"]
+        },
+        "taxonomy_kind": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "term_slug": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "filename", "media_type", "size_bytes", "sha256"],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "media_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 26214400,
+          "description": "Proposed 25 MiB limit; requires security and storage approval."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "original_url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "Informational provenance only; Africa-Chain must not fetch this URL."
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_status", "policy_reference"],
+      "properties": {
+        "authorization_status": {
+          "type": "string",
+          "const": "authorized",
+          "description": "Only authorized submissions are accepted by this proposed full-text contract."
+        },
+        "policy_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    }
+  }
+}
