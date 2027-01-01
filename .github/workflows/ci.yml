@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   quality:
+    defaults:
+      run:
+        working-directory: Public
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,7 +46,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:3000/fr/compte/connexion >/dev/null
           docker run --rm --network host \
-            -v "$GITHUB_WORKSPACE/frontend:/app" -w /app node:22-bookworm \
+            -v "$GITHUB_WORKSPACE/Public/frontend:/app" -w /app node:22-bookworm \
             sh -lc "npm ci --no-audit --no-fund && npx playwright install --with-deps chromium && npm run test:e2e"
       - name: OpenAPI schema and generated client are up to date
         run: |
@@ -57,17 +60,17 @@ jobs:
         run: docker compose run --rm --no-deps frontend npm audit --audit-level=high
       - name: Dependency audit (Python, runtime)
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE/backend:/src:ro" python:3.12-slim \
+          docker run --rm -v "$GITHUB_WORKSPACE/Public/backend:/src:ro" python:3.12-slim \
             sh -c "pip install --quiet pip-audit==2.10.1 && pip-audit -r /src/requirements.txt"
       - name: Export OpenAPI schema
         run: |
           mkdir -p artifacts
-          docker compose run --rm -v "$GITHUB_WORKSPACE/artifacts:/artifacts" backend \
+          docker compose run --rm -v "$GITHUB_WORKSPACE/Public/artifacts:/artifacts" backend \
             python manage.py spectacular --file /artifacts/openapi.yml
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: openapi-schema
-          path: artifacts/openapi.yml
+          path: Public/artifacts/openapi.yml
 
   images:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -96,7 +99,7 @@ jobs:
             type=raw,value=main
       - uses: docker/build-push-action@v7.4.0
         with:
-          context: ${{ matrix.app }}
+          context: Public/${{ matrix.app }}
           target: prod
           push: true
           tags: ${{ steps.meta.outputs.tags }}

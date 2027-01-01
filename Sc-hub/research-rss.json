@@ -1,0 +1,1022 @@
+[
+  {
+    "url": "https://lematin.ma/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Maroc Soir",
+      "category": "Presse et information sectorielle",
+      "zone": "Maroc",
+      "priority": "P2",
+      "relevance": "Haute",
+      "focus": "Maroc · économie, industrie et logistique",
+      "topics": [
+        {
+          "label": "Maroc · économie, industrie et logistique",
+          "family": "Actualités",
+          "url": "https://lematin.ma/economie/avec-sa-geographie-le-maroc-doit-devenir-un-hub-logistique-integre/345165",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /economie/. Vérifier les liens de la rubrique Économie et éviter les contenus réservés."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://lematin.ma/rssFeed/4",
+          "detail": "Éditeur · XML non validé. Préfixe candidat /economie/. Vérifier les liens de la rubrique Économie et éviter les contenus réservés."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://lematin.ma/economie/avec-sa-geographie-le-maroc-doit-devenir-un-hub-logistique-integre/345165",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "Restreint",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le Matin publie son flux Économie. Les CGU limitent la reproduction documentaire à un usage privé et personnel, sauf accord écrit de Maroc Soir.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /economie/. Vérifier les liens de la rubrique Économie et éviter les contenus réservés.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Le flux Économie bénéficie-t-il d’une licence distincte pour une équipe interne ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://lematin.ma/conditions-generale-d-utilisation",
+          "note": "Le Matin publie son flux Économie. Les CGU limitent la reproduction documentaire à un usage privé et personnel, sauf accord écrit de Maroc Soir."
+        },
+        {
+          "label": "Service RSS",
+          "url": "https://lematin.ma/rss/economie",
+          "note": "Présentation publique de l’offre."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.marinelink.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "MarineLink",
+      "category": "Presse et information sectorielle",
+      "zone": "International",
+      "priority": "P3",
+      "relevance": "Haute",
+      "focus": "Transport maritime, ports et construction navale",
+      "topics": [
+        {
+          "label": "Transport maritime, ports et construction navale",
+          "family": "Actualités",
+          "url": "https://www.marinelink.com/news/south-korea-battles-oil-spill-two-tankers-545350",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /news/. Vérifier que toutes les entrées restent dans les nouvelles maritimes."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://www.marinelink.com/news/rss",
+          "detail": "Éditeur et annuaire · XML non validé. Préfixe candidat /news/. Vérifier que toutes les entrées restent dans les nouvelles maritimes."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.marinelink.com/news/south-korea-battles-oil-spill-two-tankers-545350",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "Restreint",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "MarineLink exige un écrit préalable pour la surveillance et la collecte automatisées. La page RSS ne précise pas de dérogation pour SC-Hub. Distribution et usage commercial également encadrés.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /news/. Vérifier que toutes les entrées restent dans les nouvelles maritimes.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Pouvez-vous accorder une exception écrite pour le seul flux Maritime News ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.marinelink.com/pages/terms",
+          "note": "MarineLink exige un écrit préalable pour la surveillance et la collecte automatisées. La page RSS ne précise pas de dérogation pour SC-Hub. Distribution et usage commercial également encadrés."
+        },
+        {
+          "label": "Service RSS",
+          "url": "https://www.marinelink.com/feeds",
+          "note": "Présentation publique de l’offre."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/discover/9dc0edf5bc/marinelink-com-news",
+          "note": "Adresse candidate uniquement."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.supplychaindive.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Supply Chain Dive",
+      "category": "Presse et information sectorielle",
+      "zone": "International",
+      "priority": "P3",
+      "relevance": "Haute",
+      "focus": "Fret, approvisionnement et chaînes logistiques",
+      "topics": [
+        {
+          "label": "Fret, approvisionnement et chaînes logistiques",
+          "family": "Actualités",
+          "url": "https://www.supplychaindive.com/news/china-export-frontloading-fuels-transpacific-trade-matson-says/827131/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /news/. Contrôler les liens hors rubrique, notamment les contenus partenaires."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://www.supplychaindive.com/feeds/news/",
+          "detail": "Annuaire · XML non validé. Préfixe candidat /news/. Contrôler les liens hors rubrique, notamment les contenus partenaires."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.supplychaindive.com/news/china-export-frontloading-fuels-transpacific-trade-matson-says/827131/",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "Restreint",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les conditions d’Informa TechTarget liées au pied de page excluent robots et extraction de données sauf permission expresse. Adresse issue d’un annuaire.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /news/. Contrôler les liens hors rubrique, notamment les contenus partenaires.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Existe-t-il un flux officiel et une permission expresse pour la veille automatisée ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.informatechtarget.com/terms-of-use/",
+          "note": "Les conditions d’Informa TechTarget liées au pied de page excluent robots et extraction de données sauf permission expresse. Adresse issue d’un annuaire."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/discover/7e799b3839/supplychaindive-com-news",
+          "note": "Adresse candidate uniquement."
+        },
+        {
+          "label": "Lien vers les conditions",
+          "url": "https://www.supplychaindive.com/",
+          "note": "Conditions accessibles au pied de page."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.bis.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Banque des règlements internationaux",
+      "category": "Institution financière",
+      "zone": "International",
+      "priority": "P1",
+      "relevance": "Moyenne",
+      "focus": "Paiements transfrontaliers et finance du commerce",
+      "topics": [
+        {
+          "label": "Paiements transfrontaliers et finance du commerce",
+          "family": "Communiqués",
+          "url": "https://www.bis.org/media-releases/20261029-cpmi-publishes-analysis-how-central-banks-support-payment-system-safety-and-efficiency-and",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /media-releases/. Communiqués. Vérifier que les anciens liens ne suivent pas un autre format."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.bis.org/doclist/all_pressrels.rss",
+          "detail": "Éditeur · XML non validé. Préfixe candidat /media-releases/. Communiqués. Vérifier que les anciens liens ne suivent pas un autre format."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.bis.org/media-releases/20261029-cpmi-publishes-analysis-how-central-banks-support-payment-system-safety-and-efficiency-and",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "La BRI propose le flux Media releases et permet certains usages non commerciaux. Pour un extrait, vérifier notamment le plafond de 400 mots et 10 %, la citation et le lien original. Les statistiques suivent un régime distinct.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /media-releases/. Communiqués. Vérifier que les anciens liens ne suivent pas un autre format.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Le téléchargement non commercial couvre-t-il notre registre interne de titres de communiqués via RSS ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.bis.org/about/terms-conditions",
+          "note": "La BRI propose le flux Media releases et permet certains usages non commerciaux. Pour un extrait, vérifier notamment le plafond de 400 mots et 10 %, la citation et le lien original. Les statistiques suivent un régime distinct."
+        },
+        {
+          "label": "Service RSS",
+          "url": "https://www.bis.org/rss",
+          "note": "Présentation publique de l’offre."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://leseco.ma/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Horizon Press Group",
+      "category": "Presse et information sectorielle",
+      "zone": "Maroc",
+      "priority": "P2",
+      "relevance": "Haute",
+      "focus": "Maroc · financement des PME, industrie et énergie",
+      "topics": [
+        {
+          "label": "Maroc · financement des PME, industrie et énergie",
+          "family": "Actualités",
+          "url": "https://leseco.ma/business/efficacite-energetique-les-angles-morts-du-financement-des-pme.html",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /business/. Flux général. Le chemin Business ne suffit pas si le XML contient plusieurs rubriques."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://leseco.ma/feed",
+          "detail": "Annuaire · XML non validé. Préfixe candidat /business/. Flux général. Le chemin Business ne suffit pas si le XML contient plusieurs rubriques."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://leseco.ma/business/efficacite-energetique-les-angles-morts-du-financement-des-pme.html",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le site réserve les droits. Seul un annuaire étaye cette adresse. Aucune licence de flux applicable au domaine principal établie.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /business/. Flux général. Le chemin Business ne suffit pas si le XML contient plusieurs rubriques.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Existe-t-il un flux officiel limité à Business et ouvert à la veille interne ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://leseco.ma/",
+          "note": "Le site réserve les droits. Seul un annuaire étaye cette adresse. Aucune licence de flux applicable au domaine principal établie."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/discover/bff0c95224/leseco-ma",
+          "note": "Adresse candidate uniquement."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://medias24.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Médias24",
+      "category": "Presse et information sectorielle",
+      "zone": "Maroc",
+      "priority": "P2",
+      "relevance": "Haute",
+      "focus": "Maroc · infrastructures, investissements et entreprises",
+      "topics": [
+        {
+          "label": "Maroc · infrastructures, investissements et entreprises",
+          "family": "Actualités",
+          "url": "https://medias24.com/2026/10/28/lancement-imminent-des-travaux-de-tanger-med-3-nador-west-med-bientot-operationnel-1784917/",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /2026/. Le chemin annuel est provisoire. Risque de rejet aux changements d’année."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://medias24.com/feed/",
+          "detail": "Annuaire · XML non validé. Préfixe candidat /2026/. Le chemin annuel est provisoire. Risque de rejet aux changements d’année."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://medias24.com/2026/10/28/lancement-imminent-des-travaux-de-tanger-med-3-nador-west-med-bientot-operationnel-1784917/",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "L’éditeur documente un accès payant pour certains contenus. Aucun droit d’agrégation confirmé. L’adresse RSS vient d’un annuaire.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /2026/. Le chemin annuel est provisoire. Risque de rejet aux changements d’année.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Proposez-vous un flux officiel limité aux titres publics et un chemin stable entre deux années ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://medias24.com/2022/02/27/medias24-deploie-son-paywall/",
+          "note": "L’éditeur documente un accès payant pour certains contenus. Aucun droit d’agrégation confirmé. L’adresse RSS vient d’un annuaire."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/discover/993971ce34/medias24-com",
+          "note": "Adresse candidate uniquement."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://fr.africanews.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Africanews",
+      "category": "Presse et information sectorielle",
+      "zone": "Afrique",
+      "priority": "P2",
+      "relevance": "Haute",
+      "focus": "Afrique · commerce continental, industrie et ports",
+      "topics": [
+        {
+          "label": "Afrique · commerce continental, industrie et ports",
+          "family": "Actualités",
+          "url": "https://fr.africanews.com/2026/03/30/guerre-au-moyen-orient-au-maroc-le-port-de-tanger-anticipe-une-hausse-du-trafic/",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /2026/. Fil généraliste. Chemins annuels et filtrage thématique à traiter."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://fr.africanews.com/feed/rss",
+          "detail": "Éditeur · XML non validé. Préfixe candidat /2026/. Fil généraliste. Chemins annuels et filtrage thématique à traiter."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://fr.africanews.com/2026/03/30/guerre-au-moyen-orient-au-maroc-le-port-de-tanger-anticipe-une-hausse-du-trafic/",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "Restreint",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "L’abonnement via un agrégateur est documenté. Les conditions générales limitent la copie à un usage personnel non commercial. La conservation collective reste à clarifier.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /2026/. Fil généraliste. Chemins annuels et filtrage thématique à traiter.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Un agrégateur interne partagé peut-il conserver les titres du fil français et leurs liens ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://fr.africanews.com/page/terms/",
+          "note": "L’abonnement via un agrégateur est documenté. Les conditions générales limitent la copie à un usage personnel non commercial. La conservation collective reste à clarifier."
+        },
+        {
+          "label": "Service RSS",
+          "url": "https://fr.africanews.com/page/widgets/",
+          "note": "Présentation publique de l’offre."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.hespress.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Hespress",
+      "category": "Presse et information sectorielle",
+      "zone": "Maroc",
+      "priority": "P3",
+      "relevance": "Haute",
+      "focus": "Maroc · exportations, prix et commerce extérieur",
+      "topics": [
+        {
+          "label": "Maroc · exportations, prix et commerce extérieur",
+          "family": "Actualités",
+          "url": "https://www.hespress.com/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A5%D9%86%D8%B9%D8%A7%D8%B4-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-1834073.html",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Les chemins en arabe encodés et les articles à la racine ne passent pas les contrôles actuels."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://www.hespress.com/economie/feed",
+          "detail": "Annuaire · XML non validé. Les chemins en arabe encodés et les articles à la racine ne passent pas les contrôles actuels."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.hespress.com/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%B1%D8%A7%D9%87%D9%86-%D8%B9%D9%84%D9%89-%D8%A5%D9%86%D8%B9%D8%A7%D8%B4-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-1834073.html",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les clauses 7 et 8 encadrent les licences de republication et le lien vers Hespress. Elles ne suffisent pas à établir les modalités du flux économique. URL issue d’un annuaire.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Les chemins en arabe encodés et les articles à la racine ne passent pas les contrôles actuels.",
+      "proposal": "Obtenir un exemple XML et un périmètre compatible avant de définir une rubrique.",
+      "question": "Confirmez-vous le fil économique arabe et un exemple officiel de lien permanent de ce flux ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.hespress.com/conditions",
+          "note": "Les clauses 7 et 8 encadrent les licences de republication et le lien vers Hespress. Elles ne suffisent pas à établir les modalités du flux économique. URL issue d’un annuaire."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/hi/discover/cf16097ad4/hespress-com",
+          "note": "Adresse candidate uniquement."
+        }
+      ],
+      "compatibility": "À qualifier"
+    }
+  },
+  {
+    "url": "https://www.connaissancedesenergies.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Connaissance des Énergies",
+      "category": "Presse et information sectorielle",
+      "zone": "International",
+      "priority": "P3",
+      "relevance": "Haute",
+      "focus": "Énergie, solaire africain et marchés de l’électricité",
+      "topics": [
+        {
+          "label": "Énergie, solaire africain et marchés de l’électricité",
+          "family": "Actualités",
+          "url": "https://www.connaissancedesenergies.org/le-developpement-du-solaire-en-afrique-tres-sous-estime-dans-les-statistiques",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Article à la racine. Aucun sous-dossier commun confirmé."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://www.connaissancedesenergies.org/rss.xml",
+          "detail": "Éditeur et annuaire · XML non validé. Article à la racine. Aucun sous-dossier commun confirmé."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.connaissancedesenergies.org/le-developpement-du-solaire-en-afrique-tres-sous-estime-dans-les-statistiques",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "Restreint",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le site mentionne RSS et limite la copie à un usage personnel privé hors accord écrit. Les brèves AFP ont des droits distincts. Exclure ces dépêches du pilote.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Article à la racine. Aucun sous-dossier commun confirmé.",
+      "proposal": "Obtenir un exemple XML et un périmètre compatible avant de définir une rubrique.",
+      "question": "Un flux rédactionnel sans AFP avec liens dans un sous-dossier dédié est-il disponible sous licence interne ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.connaissancedesenergies.org/mentions-legales",
+          "note": "Le site mentionne RSS et limite la copie à un usage personnel privé hors accord écrit. Les brèves AFP ont des droits distincts. Exclure ces dépêches du pilote."
+        },
+        {
+          "label": "Annuaire tiers",
+          "url": "https://feeder.co/ar/discover/082611d679/connaissancedesenergies-org-rss-xml",
+          "note": "Adresse candidate uniquement."
+        }
+      ],
+      "compatibility": "À qualifier"
+    }
+  },
+  {
+    "url": "https://www.steelonthenet.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "SteelOnTheNet",
+      "category": "Presse et information sectorielle",
+      "zone": "International",
+      "priority": "P1",
+      "relevance": "Haute",
+      "focus": "Acier, investissements industriels et décarbonation",
+      "topics": [
+        {
+          "label": "Acier, investissements industriels et décarbonation",
+          "family": "Actualités",
+          "url": "https://www.steelonthenet.com/insights/steel-decarbonisation-heroic-bet.html",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Fréquence et quota à confirmer",
+          "access": "Préfixe candidat /insights/. Analyses à classer séparément. Le flux général de nouvelles renvoie aussi vers des éditeurs tiers."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.steelonthenet.com/insights/steel-insights.xml",
+          "detail": "Éditeur · XML non validé. Préfixe candidat /insights/. Analyses à classer séparément. Le flux général de nouvelles renvoie aussi vers des éditeurs tiers."
+        },
+        {
+          "kind": "Atom",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "API",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.steelonthenet.com/insights/steel-decarbonisation-heroic-bet.html",
+          "detail": "Exemple de chemin, hors collecte."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "À confirmer",
+          "url": "",
+          "detail": "Hors de cette revue RSS."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le flux Insights est annoncé. La reproduction ou redistribution commerciale nécessite une permission écrite. L’usage interne des métadonnées reste à préciser.",
+      "limits": "Aucun quota applicable confirmé. Pas de réutilisation sur Africa-Chain dans ce pilote. Préfixe candidat /insights/. Analyses à classer séparément. Le flux général de nouvelles renvoie aussi vers des éditeurs tiers.",
+      "proposal": "Après confirmation des droits et de la cadence, contrôler le flux sur Ubuntu sans ouvrir les articles.",
+      "question": "Autorisez-vous un agrégateur interne limité à Insights, sans reprendre les actualités de tiers ? Pour une veille interne, peut-on lire robots.txt puis ce flux via une sortie Tor, à quel intervalle et avec quelle attribution ? Peut-on conserver titre, lien, date, langue et source sans extrait ? Toute diffusion publique ferait l’objet d’une demande distincte.",
+      "refs": [
+        {
+          "label": "Cadre éditeur",
+          "url": "https://www.steelonthenet.com/legal.html",
+          "note": "Le flux Insights est annoncé. La reproduction ou redistribution commerciale nécessite une permission écrite. L’usage interne des métadonnées reste à préciser."
+        },
+        {
+          "label": "Service RSS",
+          "url": "https://www.steelonthenet.com/steel-industry-feeds.php",
+          "note": "Présentation publique de l’offre."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  }
+]

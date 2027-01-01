@@ -1,0 +1,7 @@
+FROM python:3.14-slim
+ENV HOME=/app PYTHONDONTWRITEBYTECODE=1
+WORKDIR /app
+RUN pip install --no-cache-dir scrapy==2.20.0 requests==2.34.2 brotli==1.2.1
+COPY url_review.py html_review.py agent_v2.py catalogue.py extraction.py feeds.py metrics.py private_link.py reader.py feed_transport.py ./
+USER 65532:65532
+CMD ["python","-u","agent_v2.py"]

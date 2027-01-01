@@ -1,0 +1,35 @@
+name: SC-Hub
+on:
+  push:
+    paths: ['Sc-hub/**', '.github/workflows/sc-hub.yml']
+  pull_request:
+    paths: ['Sc-hub/**', '.github/workflows/sc-hub.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Sc-hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 infra/init.py
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: docker compose build api
+      - run: docker compose up -d --wait db
+      - run: docker compose run --rm api python manage.py makemigrations --check --dry-run
+      - run: docker compose -f compose.atlas.yaml run --rm --build tests
+      - run: docker compose run --rm api python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yml
+      - run: npm ci --no-fund
+        working-directory: Sc-hub/frontend
+      - run: npm run generate && git diff --exit-code -- schema.d.ts && npm run typecheck && npm run build
+        working-directory: Sc-hub/frontend
+      - run: |
+          docker compose -f compose.atlas.yaml down
+          docker compose down --volumes
+        if: always()

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.ruff_cache/
+__pycache__/
+node_modules/
+.next/
+*.tsbuildinfo
+*.local
+test-results/
+playwright-report/
+.venv/

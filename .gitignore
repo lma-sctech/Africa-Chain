@@ -1,21 +1,4 @@
+# Fichiers locaux communs aux deux projets
 .env
 .env.*
 !.env.example
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-*.sqlite3
-staticfiles/
-media/
-node_modules/
-.next/
-*.tsbuildinfo
-out/
-coverage/
-frontend/playwright-report/
-frontend/test-results/
-artifacts/

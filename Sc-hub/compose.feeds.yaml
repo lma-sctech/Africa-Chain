@@ -1,0 +1,53 @@
+name: sc-hub-feeds-test
+services:
+  db:
+    extends: {file: compose.atlas.yaml, service: db}
+    environment:
+      POSTGRES_DB: feed_lab
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hub", "-d", "feed_lab"]
+  api:
+    extends: {file: compose.atlas.yaml, service: tests}
+    user: "65532:65532"
+    environment:
+      PYTHONPATH: /app:/app/hub
+    volumes:
+      - ./runner/reader.py:/app/reader.py:ro
+      - ./runner/private_link.py:/app/private_link.py:ro
+      - ./tests/transport_api.py:/app/transport_api.py:ro
+      - ./tests/feed_lab.py:/app/feed_lab.py:ro
+      - bus:/bus
+    command: ["python", "-u", "feed_lab.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/session',timeout=2)"]
+      interval: 2s
+      retries: 25
+  agent:
+    extends: {file: compose.transport.yaml, service: agent}
+    volumes:
+      - ./runner/catalogue.py:/app/catalogue.py:ro
+      - ./backend/hub/feeds.py:/app/feeds.py:ro
+  web:
+    build: ./frontend
+    image: sc-hub-feeds-web:lab
+    networks: [atlas]
+    depends_on:
+      api: {condition: service_healthy}
+  browser:
+    image: sc-hub-tools
+    pull_policy: never
+    networks: [atlas]
+    depends_on: [web]
+    volumes:
+      - ./tests/feed_browser.py:/app/feed_browser.py:ro
+    command: ["python", "-u", "feed_browser.py"]
+networks:
+  atlas:
+    internal: true
+volumes:
+  bus:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "uid=65532,gid=65532,mode=0700,size=1m"

@@ -1,0 +1,8 @@
+# Versions, qualité et tests
+
+Relevé du 29 décembre 2026. [Versions directes et résolution Node](../evidence/repository/versions.txt). Les fichiers requirements déclarent entre autres Django 5.2.x, Wagtail 7.4.x, DRF ≥3.16 et <4, Celery ≥5.5 et <6, psycopg ≥3.2 et <4. Les images visent Python 3.12 et Node 22. Le verrou npm résout Next 16.5.1, React et React DOM 19.1.1, next-intl 4.16.2. Ce sont des références de construction.
+
+- Python 3.12.10 a analysé les 71 fichiers Python via ast.parse sans importation. Les corps AST identiques d’au moins six lignes comprennent les validations accounts/api_serializers.py:36 et 83, ainsi que les traductions taxonomy/models.py:24 et 78. Le handle de configure_access_roles.py couvre 91 lignes et le get_queryset des fiches 57 (QUAL-01).
+- frontend/lib/api/client.ts exporte apiClient. La recherche de ce symbole et du chemin api/client dans les fichiers TS/TSX n’a pas montré de consommateur externe. Les clients manuels ont leurs propres validations. Une référence dynamique reste possible.
+- .github/workflows/ci.yml:19–65 décrit Ruff, mypy, contrôle de migrations, pytest, lint, typecheck, tests frontend, build, Playwright, génération du contrat et audits de paquets. Les fichiers présents comprennent 16 modules .test.ts ou .test.tsx et deux scénarios Playwright dans e2e/accounts.spec.ts. Aucune preuve de passage de CI obtenue.
+- node_modules local vide, tsc local absent, pip-audit et osv-scanner non trouvés dans le PATH. Aucun téléchargement, audit distant de paquets ou installation. Obsolescence, CVE, résolution des imports et dépendances effectivement installées non évaluées (DEP-01). Les tests avec base, génération de fichiers ou démarrage Compose ne sont pas exécutés.

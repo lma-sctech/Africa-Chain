@@ -1,0 +1,1015 @@
+{
+  "utc": "2026-12-30T01:32:31.176795+00:00",
+  "columns": [
+    "phase",
+    "http",
+    "fin",
+    "tokens_in",
+    "tokens_out",
+    "secondes"
+  ],
+  "originals": 19,
+  "matches": 18,
+  "agent_matches_candidate": true,
+  "replay": {
+    "D1": [
+      [
+        "page",
+        200,
+        "stop",
+        2763,
+        83,
+        64.67
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2894,
+        75,
+        61.88
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2761,
+        72,
+        61.02
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        576,
+        147,
+        69.52
+      ]
+    ],
+    "D2": [
+      [
+        "page",
+        200,
+        "stop",
+        2763,
+        72,
+        54.46
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2894,
+        65,
+        18.72
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2761,
+        87,
+        24.69
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        570,
+        125,
+        64.47
+      ]
+    ],
+    "D3": [
+      [
+        "page",
+        200,
+        "stop",
+        2793,
+        60,
+        217.14
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2924,
+        70,
+        210.84
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2791,
+        57,
+        198.01
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        570,
+        181,
+        77.02
+      ]
+    ],
+    "D4": [
+      [
+        "page",
+        200,
+        "stop",
+        2793,
+        56,
+        16.15
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2924,
+        69,
+        20.01
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2791,
+        67,
+        19.28
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        575,
+        153,
+        71.25
+      ]
+    ],
+    "D5": [
+      [
+        "page",
+        200,
+        "stop",
+        2799,
+        50,
+        196.01
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2930,
+        49,
+        204.81
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2797,
+        50,
+        195.89
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        921,
+        181,
+        101.56
+      ]
+    ],
+    "D6": [
+      [
+        "page",
+        200,
+        "stop",
+        2799,
+        50,
+        14.44
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2930,
+        62,
+        18.01
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2797,
+        56,
+        16.2
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        940,
+        169,
+        99.91
+      ]
+    ],
+    "baseline": [
+      [
+        "page",
+        200,
+        "stop",
+        2677,
+        1059,
+        472.82
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2808,
+        964,
+        461.23
+      ],
+      [
+        "page",
+        200,
+        "stop",
+        2675,
+        1061,
+        477.72
+      ],
+      [
+        "synthesis",
+        200,
+        "length",
+        3378,
+        718,
+        439.12
+      ]
+    ],
+    "control-D": [
+      [
+        "page",
+        200,
+        "stop",
+        478,
+        70,
+        46.13
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        408,
+        138,
+        57.18
+      ]
+    ],
+    "control-D3": [
+      [
+        "page",
+        200,
+        "stop",
+        508,
+        58,
+        44.94
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        435,
+        138,
+        58.86
+      ]
+    ],
+    "control-D5": [
+      [
+        "page",
+        200,
+        "stop",
+        514,
+        41,
+        49.93
+      ],
+      [
+        "synthesis",
+        200,
+        "stop",
+        374,
+        54,
+        35.8
+      ]
+    ],
+    "matrix-C": [
+      [
+        "page",
+        200,
+        "length",
+        2677,
+        512,
+        172.88
+      ]
+    ],
+    "retention": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "page",
+        400,
+        null,
+        null,
+        null,
+        0
+      ]
+    ],
+    "simulated400": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "page",
+        400,
+        null,
+        null,
+        null,
+        0
+      ]
+    ],
+    "simulated400D3": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "page",
+        400,
+        null,
+        null,
+        null,
+        0
+      ]
+    ],
+    "simulated400D5": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "page",
+        400,
+        null,
+        null,
+        null,
+        0
+      ]
+    ]
+  },
+  "campaigns": {
+    "multi1": {
+      "start": "2026-12-30T00:15:38.299500+00:00",
+      "end": "2026-12-30T00:23:36.659720+00:00",
+      "status": "discovery_completed",
+      "sites": [
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              610,
+              63,
+              49.86
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              577,
+              67,
+              46.01
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              578,
+              66,
+              45.55
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              580,
+              238,
+              87.6
+            ]
+          ]
+        },
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 2,
+          "distinct_urls": 3,
+          "summary_titles": 2,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              607,
+              67,
+              50.78
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              574,
+              64,
+              45.08
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              573,
+              67,
+              45.77
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              582,
+              270,
+              95.18
+            ]
+          ]
+        }
+      ],
+      "duration": 465.83
+    },
+    "multi2": {
+      "start": "2026-12-30T00:44:22.011392+00:00",
+      "end": "2026-12-30T00:51:26.276245+00:00",
+      "status": "discovery_completed",
+      "sites": [
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              640,
+              43,
+              50.29
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              607,
+              42,
+              40.1
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              608,
+              45,
+              40.9
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              551,
+              197,
+              79.26
+            ]
+          ]
+        },
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 0,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              637,
+              42,
+              47.89
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              604,
+              41,
+              40.26
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              603,
+              41,
+              40.01
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              545,
+              182,
+              73.53
+            ]
+          ]
+        }
+      ],
+      "duration": 412.24
+    },
+    "multi3": {
+      "start": "2026-12-30T01:12:14.839206+00:00",
+      "end": "2026-12-30T01:19:27.584676+00:00",
+      "status": "discovery_completed",
+      "sites": [
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              646,
+              37,
+              49.6
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              613,
+              41,
+              48.01
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              614,
+              39,
+              41.41
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              714,
+              145,
+              78.5
+            ]
+          ]
+        },
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              643,
+              40,
+              50.79
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              610,
+              41,
+              40.43
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              609,
+              40,
+              39.92
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              711,
+              114,
+              71.56
+            ]
+          ]
+        }
+      ],
+      "duration": 420.22
+    },
+    "multi4": {
+      "start": "2026-12-30T01:24:30.721351+00:00",
+      "end": "2026-12-30T01:31:56.216060+00:00",
+      "status": "discovery_completed",
+      "sites": [
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              646,
+              39,
+              58.08
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              613,
+              39,
+              47.55
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              614,
+              43,
+              42.4
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              718,
+              145,
+              79.09
+            ]
+          ]
+        },
+        {
+          "state": "analyzed",
+          "html200": 3,
+          "titles_present": 3,
+          "distinct_urls": 3,
+          "summary_titles": 3,
+          "calls": [
+            [
+              "page",
+              200,
+              "stop",
+              643,
+              37,
+              49.41
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              610,
+              41,
+              40
+            ],
+            [
+              "page",
+              200,
+              "stop",
+              609,
+              40,
+              39.68
+            ],
+            [
+              "synthesis",
+              200,
+              "stop",
+              708,
+              142,
+              77.25
+            ]
+          ]
+        }
+      ],
+      "duration": 433.46
+    }
+  },
+  "robustness": {
+    "suite4-robustness": [
+      [
+        "suite4-one-empty",
+        "discovery_partial"
+      ],
+      [
+        "suite4-both-empty",
+        "discovery_failed"
+      ],
+      [
+        "suite4-duplicate",
+        "rejected"
+      ],
+      [
+        "suite4-bad-url",
+        "rejected"
+      ],
+      [
+        "suite4-refused",
+        "discovery_partial"
+      ],
+      [
+        "suite4-delay",
+        "discovery_partial"
+      ],
+      [
+        "suite4-interrupted",
+        "discovering"
+      ]
+    ],
+    "suite1-robustness": [
+      [
+        "suite1-one-empty",
+        "discovery_partial"
+      ],
+      [
+        "suite1-both-empty",
+        "discovery_failed"
+      ],
+      [
+        "suite1-duplicate",
+        "rejected"
+      ],
+      [
+        "suite1-bad-url",
+        "rejected"
+      ],
+      [
+        "suite1-refused",
+        "discovery_partial"
+      ],
+      [
+        "suite1-delay",
+        "discovery_partial"
+      ],
+      [
+        "suite1-interrupted",
+        "discovering"
+      ]
+    ],
+    "suite3-robustness": [
+      [
+        "suite3-one-empty",
+        "discovery_partial"
+      ],
+      [
+        "suite3-both-empty",
+        "discovery_failed"
+      ],
+      [
+        "suite3-duplicate",
+        "rejected"
+      ],
+      [
+        "suite3-bad-url",
+        "rejected"
+      ],
+      [
+        "suite3-refused",
+        "discovery_partial"
+      ],
+      [
+        "suite3-delay",
+        "discovery_partial"
+      ],
+      [
+        "suite3-interrupted",
+        "discovering"
+      ]
+    ]
+  },
+  "guards": {
+    "guards-D": {
+      "length": "rejected",
+      "empty": "rejected",
+      "done_false": "rejected",
+      "synthesis_length": "rejected",
+      "good": "accepted"
+    },
+    "guards-D3": {
+      "length": "rejected",
+      "empty": "rejected",
+      "done_false": "rejected",
+      "synthesis_length": "rejected",
+      "good": "accepted"
+    },
+    "guards-D5": {
+      "length": "rejected",
+      "empty": "rejected",
+      "done_false": "rejected",
+      "synthesis_length": "rejected",
+      "invented": "rejected",
+      "good": "accepted"
+    },
+    "guards-D5final": {
+      "length": "rejected",
+      "empty": "rejected",
+      "done_false": "rejected",
+      "synthesis_length": "rejected",
+      "invented": "rejected",
+      "good": "accepted"
+    },
+    "guards-baseline": {
+      "length": "accepted",
+      "empty": "accepted",
+      "done_false": "accepted",
+      "synthesis_length": "accepted",
+      "good": "accepted"
+    }
+  },
+  "stop_recorded": true,
+  "worker_processes": 0,
+  "changed": [
+    "sc-hub-agent.py"
+  ],
+  "replay_validation": [
+    {
+      "pages": 3,
+      "verified_fields": 3,
+      "verified_titles": 3,
+      "verified_quotes": 3,
+      "valid": true
+    },
+    {
+      "pages": 3,
+      "verified_fields": 3,
+      "verified_titles": 3,
+      "verified_quotes": 3,
+      "valid": true
+    }
+  ],
+  "smoke": {
+    "utc": "2026-12-29 23:31:11.372794+00:00",
+    "ollama": "0.40.25",
+    "model": "qwen3.5:4b",
+    "calls": [
+      {
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 21,
+        "eval_count": 5,
+        "load_duration": 806598,
+        "seconds": 1.37,
+        "valid": true
+      },
+      {
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 37,
+        "eval_count": 5,
+        "load_duration": 824829,
+        "seconds": 1.36,
+        "valid": true
+      },
+      {
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 65,
+        "eval_count": 6,
+        "load_duration": 2818273,
+        "seconds": 5.72,
+        "valid": true
+      }
+    ],
+    "worker": {
+      "scrapy": "2.20.0",
+      "python": "3.12.16",
+      "interfaces": [
+        "lo"
+      ]
+    },
+    "scrapy_pages": 3
+  },
+  "compact": {
+    "time": "2026-12-29T23:31:41.166638+00:00",
+    "sizes": [
+      [
+        59011,
+        6763,
+        21,
+        30
+      ],
+      [
+        60535,
+        7376,
+        23,
+        30
+      ],
+      [
+        56575,
+        6873,
+        22,
+        30
+      ]
+    ],
+    "negative_checks": 4,
+    "original_files": 19
+  },
+  "minimal": {
+    "time": "2026-12-30T00:09:52.057796+00:00",
+    "duration": 2.09,
+    "done": "stop",
+    "tokens": [
+      18,
+      2
+    ]
+  },
+  "grouped": {
+    "status": "local_limit",
+    "requests": 0,
+    "compact_chars": 20980
+  },
+  "outcome": {
+    "multi3": [
+      {
+        "titles": 3,
+        "quotes": 3,
+        "selectors": 3,
+        "stop": 4
+      },
+      {
+        "titles": 3,
+        "quotes": 3,
+        "selectors": 3,
+        "stop": 4
+      }
+    ],
+    "multi4": [
+      {
+        "titles": 3,
+        "quotes": 3,
+        "selectors": 3,
+        "stop": 4
+      },
+      {
+        "titles": 3,
+        "quotes": 3,
+        "selectors": 3,
+        "stop": 4
+      }
+    ]
+  }
+}

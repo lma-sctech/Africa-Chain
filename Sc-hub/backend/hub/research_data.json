@@ -1,0 +1,2305 @@
+[
+  {
+    "url": "https://worldsteel.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "World Steel Association",
+      "category": "Acier",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Suivre la production d’acier brut et isoler les séries statistiques des nouvelles sectorielles.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Communiqués de production",
+          "url": "https://worldsteel.org/media/press-releases/2026/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Mensuel pour la production mondiale, autres annonces ponctuelles",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Chiffres de production par région",
+          "url": "https://worldsteel.org/media/press-releases/2026/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://worldsteel.org/media/press-releases/2026/",
+          "detail": "Archive 2026 visée pour cet essai uniquement. Le chemin générique redirige. Accès automatique et sélecteurs non validés."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "worldsteel permet les citations avec attribution à chaque utilisation. La notice consultée ne précise ni le droit de lecture automatique par cette passerelle ni sa fréquence. Exclure les données sous abonnement et les tableaux de production.",
+      "limits": "Test ponctuel demandé uniquement. Trois requêtes HTTPS au maximum, espacées d’au moins 10 s. Aucun quota ni accord vérifié pour ce mode d’accès. Aucune programmation.",
+      "proposal": "Confirmer le test sur l’archive annuelle 2026 et le communiqué du 24 novembre auprès de steel@worldsteel.org. Vérifier de nouveau l’année pour tout autre article.",
+      "question": "Pour /media/press-releases/2026/ et le communiqué sur la production d’octobre 2026, hors chiffres et tableaux. Autorisez-vous un test interne unique par SC-Hub/2.0 via Tor, sans changement volontaire de circuit, avec au plus trois requêtes espacées d’au moins 10 s (robots.txt, liste, article lié) ? Analyse en mémoire, seuls des compteurs sont transmis au modèle local. Aucun texte conservé ni publié. Quelles limites et quelle attribution appliquer ? Séparément, autorisez-vous le stockage interne du titre, du lien, de la date, de la langue et de la source ?",
+      "refs": [
+        {
+          "label": "HTML · worldsteel",
+          "url": "https://worldsteel.org/media/press-releases/2026/october-2026-crude-steel-production/",
+          "note": "L’article sur la production d’octobre est lié depuis l’archive 2026. La date affichée du 24 novembre 2026 est reconnue par le parseur. Les balises HTML restent à vérifier."
+        },
+        {
+          "label": "Copyright",
+          "url": "https://worldsteel.org/global/copyright/",
+          "note": "Citation avec mention de la source à chaque utilisation."
+        },
+        {
+          "label": "Contrôle · Presse 2026",
+          "url": "https://worldsteel.org/media/press-releases/",
+          "note": "Communiqués 2026 accessibles en anglais, dont la production d’acier de novembre. Citation avec crédit prévue. Aucun flux éditorial officiel ni quota de collecte identifié."
+        },
+        {
+          "label": "Archive annuelle directe",
+          "url": "https://worldsteel.org/media/press-releases/2026/",
+          "note": "Destination observée depuis la liste générale. Le lecteur refuse les redirections et ne doit pas basculer automatiquement vers une nouvelle année."
+        },
+        {
+          "label": "Contact worldsteel",
+          "url": "https://worldsteel.org/media/contact-us/",
+          "note": "Adresse générale publiée pour orientation vers le responsable des autorisations, steel@worldsteel.org."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.steelorbis.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "SteelOrbis",
+      "category": "Acier",
+      "priority": "P3",
+      "zone": "International",
+      "relevance": "Faible",
+      "focus": "Surveiller les nouvelles économiques de la filière sans intégrer les prix sous abonnement.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Économie et sidérurgie",
+          "url": "https://www.steelorbis.com/steel-news/latest-news/economics",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Contenus et abonnements à distinguer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Identifié",
+          "url": "https://www.steelorbis.com/steel-news/post-our-news/",
+          "detail": "Offre de syndication repérée. URL XML et usage hors module à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.steelorbis.com/steel-news/latest-news/economics",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le contrat exclut l’extraction automatisée sans autorisation. Le module de diffusion ne justifie pas un import en base.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Écarter le robot HTML. Demander le périmètre contractuel du module.",
+      "question": "Pour le module de titres économiques SteelOrbis, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Contrat d’adhésion",
+          "url": "https://www.steelorbis.com/support/membership-contract.htm",
+          "note": "Clause sur les robots, outils automatisés et exploration des contenus."
+        },
+        {
+          "label": "Diffusion de nouvelles",
+          "url": "https://www.steelorbis.com/steel-news/post-our-news/",
+          "note": "Le dispositif proposé aux sites tiers a une finalité de diffusion spécifique."
+        },
+        {
+          "label": "Contrôle · Module de diffusion",
+          "url": "https://www.steelorbis.com/steel-news/post-our-news/",
+          "note": "Le module RSS proposé sert à afficher les titres sur un site tiers. Le contrat limite les outils automatisés. Aucun droit d’import autonome dans SC-Hub établi."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://www.fastmarkets.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Fastmarkets",
+      "category": "Acier",
+      "priority": "P3",
+      "zone": "International",
+      "relevance": "Faible",
+      "focus": "Séparer les annonces de l’éditeur, la presse spécialisée et les prix propriétaires.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Annonces de Fastmarkets",
+          "url": "https://www.fastmarkets.com/press-releases/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Newsroom",
+          "url": "https://www.fastmarkets.com/newsroom/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Accès restreint",
+          "url": "https://help.fastmarkets.com/en_US/apis_sub/fastmarkets-news-api",
+          "detail": "News API documentée, jeton et droits requis."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.fastmarkets.com/press-releases/",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "Restreint",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le scraping du site est interdit. La News API exige un jeton et des habilitations. Aucune licence SC-Hub établie.",
+      "limits": "Authentification limitée à 5 requêtes sur 10 minutes. News API limitée à 100 identifiants par requête. Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Exclure le HTML et les cours. Évaluer uniquement si une licence existe déjà.",
+      "question": "Pour les titres acier de la News API, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Terms of use",
+          "url": "https://www.fastmarkets.com/terms-of-use/",
+          "note": "La clause (f) exclut robots et extraction, la clause (j) traite de l’entraînement."
+        },
+        {
+          "label": "Limites API",
+          "url": "https://help.fastmarkets.com/api-technical-information",
+          "note": "Bornes distinctes pour authentification, articles et prix."
+        },
+        {
+          "label": "Contrôle · News API",
+          "url": "https://help.fastmarkets.com/en_US/apis_sub/fastmarkets-news-api",
+          "note": "L’API éditoriale existe. Jeton et habilitations nécessaires. Le site exclut les robots et l’extraction. Aucun abonnement utilisé."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://www.wto.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Organisation mondiale du commerce (OMC)",
+      "category": "Import-export",
+      "priority": "P1",
+      "zone": "International",
+      "relevance": "Haute",
+      "focus": "Suivre les mesures commerciales et les annonces de l’OMC en français, puis rapprocher les versions anglaises.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Nouvelles de l’OMC",
+          "url": "https://www.wto.org/french/news_f/news_f.htm",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Latest news",
+          "url": "https://www.wto.org/english/res_e/webcas_e/rss_e.htm",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Données tarifaires TTD",
+          "url": "https://ttd.wto.org/download-static/terms-of-use",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.wto.org/french/res_f/webcas_f/rss_f.htm",
+          "detail": "Flux FR https://www.wto.org/library/rss/latest_news_f.xml vérifié ponctuellement sur Ubuntu le 31/12/2026. HTTP 200, neuf liens HTTPS acceptés sous /french/news_f/news26_f/. Import manuel antérieur, sans test de campagne. Flux EN non testé."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Documenté",
+          "url": "https://apiportal.wto.org/",
+          "detail": "API statistiques de commerce et d’accès aux marchés. Inscription et clé requises, sans rapport établi avec le flux éditorial."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.wto.org/french/news_f/news_f.htm",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Distinguer documents officiels, actualités, publications et données TTD. Le flux ne tranche pas le droit d’archiver ou republier les titres.",
+      "limits": "Une lecture manuelle antérieure. Fréquence et quota à confirmer pour la collecte en campagne. Aucun passage individuel supplémentaire.",
+      "proposal": "Garder l’attribution « nouvelles de l’OMC », les titres, URL, dates et langues pour lecture interne non commerciale. Vérifier le millésime des liens avant le pilote à trois. Aucun extrait, aucune planification ni publication externe.",
+      "question": "Pour les flux de nouvelles OMC FR et EN, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Droits et permissions",
+          "url": "https://www.wto.org/english/info_e/copyrights_permissions_e.htm",
+          "note": "Les publications non commerciales demandent attribution et information de l’OMC. Usage commercial soumis à permission écrite."
+        },
+        {
+          "label": "Répertoire anglais",
+          "url": "https://www.wto.org/english/res_e/webcas_e/rss_e.htm",
+          "note": "Adresse publiée en HTTP pour latest_news_e.xml."
+        },
+        {
+          "label": "Flux français et attribution",
+          "url": "https://www.wto.org/french/res_f/webcas_f/rss_f.htm",
+          "note": "L’OMC présente la lecture RSS et demande la mention nouvelles de l’OMC. Ne pas utiliser son logo."
+        },
+        {
+          "label": "Contrôle · Nouvelles en français",
+          "url": "https://www.wto.org/french/news_f/news_f.htm",
+          "note": "Le répertoire RSS officiel confirme l’usage en lecteur avec attribution. Neuf notices issues de la précédente lecture HTTPS. XML non conservé et chemin annuel à revalider. Pas de nouvelle lecture individuelle."
+        }
+      ],
+      "compatibility": "À qualifier"
+    }
+  },
+  {
+    "url": "https://www.intracen.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Centre du commerce international (ITC)",
+      "category": "Import-export",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Identifier les programmes d’appui aux exportateurs et les études sur le commerce en Afrique.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Actualités ITC",
+          "url": "https://www.intracen.org/news-and-events/news",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Chemin candidat non vérifié, versions FR et AR à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "Rapport annuel 2019, exemple historique",
+          "url": "https://www.intracen.org/sites/default/files/inline-files/Annual%20Report%202019_English.pdf",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Annuel",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Trade Map, guide de l’outil",
+          "url": "https://www.intracen.org/file/trademap-userguide-enpdf",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "À confirmer",
+          "url": "https://www.intracen.org/news-and-events/news",
+          "detail": "L’index de presse reste inaccessible à la consultation. Aucun flux de presse ou couple liste et article vérifié sur www.intracen.org."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Identifié",
+          "url": "https://www.intracen.org/sites/default/files/inline-files/Annual%20Report%202019_English.pdf",
+          "detail": "PDF annuel repéré dans l’index, sans présumer de la série courante."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Préciser l’adresse de la rédaction et le canal de presse officiel. Les conditions du compte ITC et des outils analytiques ne valent pas autorisation pour les actualités.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "itcreg@intracen.org · Pouvez-vous préciser l’URL officielle des nouvelles ITC, les langues disponibles, et fournir un flux RSS ou Atom ou une liste HTML avec un article lié ?",
+      "question": "Pouvez-vous préciser l’URL officielle des nouvelles ITC, les langues disponibles, et fournir un flux RSS ou Atom ou une liste HTML avec un article lié ? Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · ITC",
+          "url": "https://www.intracen.org/news-and-events/news",
+          "note": "Rubrique non lisible avec l’outil de consultation. La lettre trimestrielle repérée sur marketanalysis.intracen.org dépend d’un autre hôte. Aucun couple liste et article vérifié sur le domaine enregistré."
+        },
+        {
+          "label": "Portail utilisateurs",
+          "url": "https://users.intracen.org/terms-of-use",
+          "note": "Conditions limitées au portail."
+        },
+        {
+          "label": "Outils Market Analysis",
+          "url": "https://account.marketanalysis.intracen.org/en/pricing/terms-and-conditions/terms",
+          "note": "Ne pas appliquer ces conditions à la salle de presse."
+        },
+        {
+          "label": "Contrôle · Trade Briefs",
+          "url": "https://tradebriefs.intracen.org/2026/9/spotlight",
+          "note": "Publication spécialisée repérée sur un sous-domaine distinct. L’index de presse principal n’a pas pu être vérifié. Aucun flux de presse réutilisable confirmé."
+        },
+        {
+          "label": "Orientation pour la demande",
+          "url": "https://www.intracen.org/file/chartingaroadmaptoregionalintegrationlowrespdf",
+          "note": "itcreg@intracen.org · Contact ou point d’entrée public. Aucun envoi, aucune décision présumée."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.wcoomd.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Organisation mondiale des douanes (OMD)",
+      "category": "Douane",
+      "priority": "P1",
+      "zone": "International",
+      "relevance": "Haute",
+      "focus": "Repérer les réformes douanières, la facilitation et les annonces de conformité.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Nouvelles et communiqués 2026",
+          "url": "https://www.wcoomd.org/fr/media/newsroom/2026.aspx",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Contrôle et conformité",
+          "url": "https://www.wcoomd.org/en/topics/enforcement-and-compliance/news.aspx",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "WCO News, numéro 99",
+          "url": "https://mag.wcoomd.org/uploads/2022/10/WCO-News-99.pdf",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.wcoomd.org/fr/media/newsroom/2026.aspx",
+          "detail": "Liste annuelle et article du 28 juillet 2026 consultés en français. Dossier des articles distinct du chemin de liste. Aucun passage Scrapy."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Identifié",
+          "url": "https://mag.wcoomd.org/uploads/2022/10/WCO-News-99.pdf",
+          "detail": "Magazine PDF, exemple hors flux."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "La notice de l’OMD exige une permission écrite pour la reproduction ou la modification, avec une exception limitée pour les citations et illustrations non commerciales attribuées. Faire confirmer la lecture automatique et le traitement des métadonnées.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "Information@wcoomd.org · Pour la liste française de 2026 et l’article du 28 juillet sur les produits remanufacturés, pouvez-vous confirmer par écrit le droit de réaliser ce contrôle et l’attribution requise ?",
+      "question": "Pour la liste française de 2026 et l’article du 28 juillet sur les produits remanufacturés, pouvez-vous confirmer par écrit le droit de réaliser ce contrôle et l’attribution requise ? Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · OMD",
+          "url": "https://www.wcoomd.org/fr/media/newsroom/2026/july/origin-determination-of-remanufactured-and-recycled-goods-wco-publishes-new-study.aspx",
+          "note": "Liste annuelle et article du 28 juillet 2026 consultés en français. Dossier des articles distinct du chemin de liste. Aucun passage Scrapy."
+        },
+        {
+          "label": "Copyright OMD",
+          "url": "https://www.wcoomd.org/en/copyright.aspx",
+          "note": "Reproduction et modification soumises à accord écrit. Exception encadrée de citation non commerciale."
+        },
+        {
+          "label": "Contrôle · Salle de presse FR",
+          "url": "https://www.wcoomd.org/fr/media/newsroom.aspx",
+          "note": "Rubrique française repérée. L’exception prévue pour certaines citations ne suffit pas à confirmer l’import systématique des communiqués. Aucun flux compatible identifié."
+        },
+        {
+          "label": "Orientation pour la demande",
+          "url": "https://www.wcoomd.org/copyright",
+          "note": "Information@wcoomd.org · Contact ou point d’entrée public. Aucun envoi, aucune décision présumée."
+        },
+        {
+          "label": "Liste française annuelle",
+          "url": "https://www.wcoomd.org/fr/media/newsroom/2026.aspx",
+          "note": "Le chemin des articles est /fr/media/newsroom/2026/. La liste se termine par 2026.aspx."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.imo.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Organisation maritime internationale (OMI)",
+      "category": "Maritime",
+      "priority": "P1",
+      "zone": "International",
+      "relevance": "Haute",
+      "focus": "Repérer les annonces de sécurité et de réglementation maritime utiles aux ports marocains.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Points de presse",
+          "url": "https://www.imo.org/fr/mediacentre/pressbriefings/pages/default.aspx",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "Press briefings",
+          "url": "https://www.imo.org/en/mediacentre/pressbriefings/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "Synthèses de réunions",
+          "url": "https://www.imo.org/en/about/pages/rss.aspx",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Selon les réunions",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "النشرات الصحفية",
+          "url": "https://www.imo.org/ar/mediacentre/pressbriefings/default.aspx",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "Ponctuel",
+          "access": "Page AR indexée. Langue des pièces à vérifier."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.imo.org/en/about/pages/rss.aspx",
+          "detail": "Répertoire officiel de presse, réunions et podcasts. Contrôle Ubuntu antérieur du 31/12/2026 arrêté au HTTP 301 des règles. Flux de presse non vérifié. Le lien anglais des points de presse mène à une page introuvable. Aucun XML français exploitable vérifié."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.imo.org/fr/mediacentre/pressbriefings/pages/default.aspx",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "Restreint",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "L’usage collectif en entreprise ne découle pas de la permission personnelle. Ne pas réutiliser commercialement sous ces conditions.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Demander le flux des points de presse FR et une autorisation pour l’équipe. Écarter podcasts et traductions.",
+      "question": "Pour les points de presse de l’OMI, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Conditions OMI",
+          "url": "https://www.imo.org/en/about/pages/imo-website-terms-and-conditions-of-use.aspx",
+          "note": "Usage personnel non commercial avec attribution et conditions sur les dérivés. Usage commercial exclu."
+        },
+        {
+          "label": "Présentation française RSS",
+          "url": "https://www.imo.org/fr/about/pages/rss.aspx",
+          "note": "Interface française repérée, vérifier la langue des entrées du flux."
+        },
+        {
+          "label": "Contrôle · RSS des points de presse",
+          "url": "https://www.imo.org/en/about/pages/rss.aspx",
+          "note": "Le lien anglais RSS for IMO Press Briefings du répertoire officiel aboutit à une page introuvable. Le précédent contrôle des règles depuis Ubuntu a reçu une redirection. Conserver hors du pilote jusqu’à obtention d’un lien direct exploitable."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://unctad.org/topic/transport-and-trade-logistics",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "ONU commerce et développement (CNUCED)",
+      "category": "Maritime",
+      "priority": "P1",
+      "zone": "International",
+      "relevance": "Haute",
+      "focus": "Distinguer les alertes de transport maritime de la publication annuelle de référence.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Perturbations du transport maritime",
+          "url": "https://unctad.org/dmfas/press-material/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Ponctuel",
+          "access": "Exemple indexé sur DMFAS, rattachement à vérifier"
+        },
+        {
+          "family": "Rapports",
+          "label": "Review of Maritime Transport",
+          "url": "https://unctad.org/publication/review-maritime-transport-2026",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Annuel",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Statistiques UNCTADstat",
+          "url": "https://unctadstat.unctad.org/EN/Copyright.html",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "Communiqué sur les coûts de transport maritime",
+          "url": "https://unctad.org/fr/press-material/des-mers-agitees-pour-le-transport-maritime-mondial-la-cnuced-met-en-garde-contre",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "Ponctuel",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "À confirmer",
+          "url": "https://unctad.org/topic/transport-and-trade-logistics",
+          "detail": "Article indexé hors du chemin thématique. L’index de la rubrique et sa relation avec ce détail restent à vérifier."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Aucun droit de collecte établi pour la rubrique maritime. Ne pas appliquer les conditions du Data Hub ou de TrainForTrade aux communiqués. Ne pas élargir la rubrique aux autres actualités.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "unctadpress@unctad.org · Quelle liste ou quel flux officiel couvre exclusivement le transport maritime, avec quelles langues et conditions d’accès ? Les liens sous /news/ ou /press-material/ sont-ils compris ?",
+      "question": "Quelle liste ou quel flux officiel couvre exclusivement le transport maritime, avec quelles langues et conditions d’accès ? Les liens sous /news/ ou /press-material/ sont-ils compris ? Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · CNUCED",
+          "url": "https://unctad.org/news/global-shippings-changing-map-where-trade-connections-are-growing-and-vulnerabilities-are",
+          "note": "Article maritime anglais repéré par indexation seulement. Le chemin /news/ est distinct de la rubrique thématique /topic/transport-and-trade-logistics. Aucun couple vérifiable sur cette dernière. Ne pas étendre à toutes les actualités."
+        },
+        {
+          "label": "Rubrique cible",
+          "url": "https://unctad.org/topic/transport-and-trade-logistics",
+          "note": "Point d’entrée du catalogue, lecture directe non aboutie."
+        },
+        {
+          "label": "Droits généraux",
+          "url": "https://unctad.org/copyright",
+          "note": "Page non vérifiée. Ne pas étendre les conditions d’UNCTADstat ou DMFAS au site entier."
+        },
+        {
+          "label": "Contrôle · Communiqué maritime",
+          "url": "https://unctad.org/press-material/global-maritime-trade-set-to-stall-in-2026-amid-shipping-disruptions-and-trade-uncertainty",
+          "note": "Communiqué maritime de 2026 repéré dans l’index officiel. L’abonnement par courriel ne fournit pas de flux XML vérifié. L’accès direct à la rubrique du catalogue reste à confirmer."
+        },
+        {
+          "label": "Orientation pour la demande",
+          "url": "https://unctad.org/system/files/press-material/pr26020_rmt26_en.pdf",
+          "note": "unctadpress@unctad.org · Contact ou point d’entrée public. Aucun envoi, aucune décision présumée."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.bimco.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "BIMCO",
+      "category": "Maritime",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Observer les annonces des armateurs et isoler les indicateurs de performance des navires.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Press & Media",
+          "url": "https://www.bimco.org/news-insights/press-media/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Restriction d’adhésion à clarifier pour la presse."
+        },
+        {
+          "family": "Actualités",
+          "label": "News & Insights",
+          "url": "https://www.bimco.org/news-insights/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "SHIP PI",
+          "url": "https://www.bimco.org/products/data-exchange-api/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Accès lié au compte SHIP PI"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Accès restreint",
+          "url": "https://www.bimco.org/products/data-exchange-api/",
+          "detail": "SmartCon, SHIP PI et calendrier des jours fériés. Accès conditionnel, sans fil de presse identifié."
+        },
+        {
+          "kind": "HTML",
+          "status": "Accès restreint",
+          "url": "https://www.bimco.org/news-insights/press-media/",
+          "detail": "Exposition publique observée. Faire confirmer par BIMCO le droit de lecture de la liste et du communiqué hors espace membre."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "Restreint",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les conditions mentionnent un accès lié au personnel d’un bureau membre enregistré et une permission pour la reproduction. La portée de la clause sur les communiqués en accès public doit être précisée avant toute lecture automatisée. Les API spécialisées ne règlent pas ce point.",
+      "limits": "Test ponctuel demandé uniquement. Trois requêtes HTTPS au maximum, espacées d’au moins 10 s. Aucun quota ni accord vérifié pour ce mode d’accès. Aucune programmation.",
+      "proposal": "Demander à press@bimco.org de préciser la portée de la clause d’adhésion sur les communiqués et de transmettre la demande au service habilité. Aucun accès membre.",
+      "question": "La restriction aux bureaux membres vaut-elle aussi pour /news-insights/press-media/ et le communiqué 1118-mepc-85, accessibles sans connexion ? Autorisez-vous un test interne unique par SC-Hub/2.0 via Tor, sans changement volontaire de circuit, avec au plus trois requêtes espacées d’au moins 10 s (robots.txt, liste, article lié) ? Analyse en mémoire, seuls des compteurs sont transmis au modèle local. Aucun texte conservé ni publié. Quelles limites et quelle attribution appliquer ? Séparément, autorisez-vous le stockage interne du titre, du lien, de la date, de la langue et de la source ?",
+      "refs": [
+        {
+          "label": "HTML · BIMCO",
+          "url": "https://www.bimco.org/news-insights/press-media/press-releases/2026/1118-mepc-85/",
+          "note": "La page /news-insights/press-media/ renvoie à ce communiqué anglais daté du 18 novembre 2026 dans la liste. La date de publication sur la page de détail reste à isoler. Les dates de réunion dans le texte ne conviennent pas."
+        },
+        {
+          "label": "Conditions BIMCO",
+          "url": "https://www.bimco.org/web/terms-conditions/",
+          "note": "La clause d’accès du personnel des bureaux membres et celle de reproduction sont distinctes. Aucune exception pour ce test n’a été confirmée."
+        },
+        {
+          "label": "Contrôle · Répertoire des API",
+          "url": "https://www.bimco.org/products/data-exchange-api/",
+          "note": "Les interfaces documentées concernent SmartCon, SHIP PI et le calendrier des jours fériés. Leur accès est conditionnel. Aucune API de communiqués identifiée."
+        },
+        {
+          "label": "Contact presse BIMCO",
+          "url": "https://www.bimco.org/news-insights/press-media/",
+          "note": "press@bimco.org est indiqué sur la rubrique presse. Demander une orientation vers le détenteur des droits."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.anp.org.ma/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Agence nationale des ports (ANP)",
+      "category": "Ports",
+      "priority": "P1",
+      "zone": "Maroc",
+      "relevance": "Haute",
+      "focus": "Suivre les ports marocains, les communiqués et les statistiques de trafic national.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Communiqués de presse",
+          "url": "https://anp.org.ma/fr/publications/communique-presse",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Actualités",
+          "url": "https://anp.org.ma/fr/publications/actualites",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Statistiques portuaires",
+          "url": "https://anp.org.ma/fr/services/statistiques",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "إحصائيات",
+          "url": "https://anp.org.ma/ar/services/statistiques",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "À confirmer",
+          "url": "https://anp.org.ma/fr/publications/communique-presse",
+          "detail": "Pas de couple liste et détail HTML vérifiable. L’hôte sans www diffère de celui enregistré. Ne pas importer les PDF dans le lecteur HTML."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "La liste n’a renvoyé aucun texte exploitable à l’outil de consultation sur les deux hôtes. Les indicateurs identifiés sont en PDF. Aucune licence de lecture automatique ou de restitution établie.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "Service communication à identifier · Quel est l’hôte canonique de la rubrique presse, avec ou sans www ? Existe-t-il un flux ou une paire liste et article HTML en français ou en arabe, distincte des PDF financiers ?",
+      "question": "Quel est l’hôte canonique de la rubrique presse, avec ou sans www ? Existe-t-il un flux ou une paire liste et article HTML en français ou en arabe, distincte des PDF financiers ? Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · ANP",
+          "url": "https://anp.org.ma/fr/publications/communique-presse",
+          "note": "La rubrique française indexée sans www ne livre pas de liste lisible lors de l’ouverture. Les indicateurs trimestriels repérés sont des PDF. Confirmer l’hôte officiel de collecte et une véritable page de détail HTML."
+        },
+        {
+          "label": "Statistiques nationales",
+          "url": "https://anp.org.ma/fr/services/statistiques-national",
+          "note": "Repérage par index, format d’export non vérifié."
+        },
+        {
+          "label": "Interface EN",
+          "url": "https://anp.org.ma/en/",
+          "note": "Accueil anglais repéré. Parité des communiqués non établie."
+        },
+        {
+          "label": "Contrôle · Communiqués ANP",
+          "url": "https://anp.org.ma/fr/publications/communique-presse",
+          "note": "Des communiqués et indicateurs 2026 sont indexés sur anp.org.ma sans www. L’hôte enregistré diffère. Aucun changement d’origine ni flux de presse confirmé."
+        },
+        {
+          "label": "Indicateurs du premier trimestre 2026",
+          "url": "https://anp.org.ma/fra/CommuniquesPress/INDICATEURS%20TRIMESTRIELS%20T1%202026.pdf",
+          "note": "Document PDF financier indexé, exclu du pilote HTML."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.tangermed.ma/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Groupe Tanger Med",
+      "category": "Ports",
+      "priority": "P1",
+      "zone": "Maroc",
+      "relevance": "Haute",
+      "focus": "Suivre les annonces du complexe portuaire dans les deux langues et distinguer les bilans périodiques.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Communiqués",
+          "url": "https://www.tangermed.ma/fr/category/communiques-presse/",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "البيانات الصحفية",
+          "url": "https://www.tangermed.ma/ar/البيانات-الصحفية/",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "Lettre d’information d’octobre 2026",
+          "url": "https://www.tangermed.ma/wp-content/uploads/newsletters/2026/News_Letter_Octobre-2026-FR.pdf",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.tangermed.ma/fr/category/communiques-presse/",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Identifié",
+          "url": "https://www.tangermed.ma/wp-content/uploads/newsletters/2026/News_Letter_Octobre-2026-FR.pdf",
+          "detail": "Lettre PDF repérée, hors extraction."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Interdit",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Interdit",
+        "Attribution": "À confirmer",
+        "Redistribution": "Interdit"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Interdit",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "L’extraction de bases et la reprise des contenus sont interdites dans les conditions consultées. Une dérogation serait nécessaire pour ce scénario.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Maintenir hors pilote et demander une offre de diffusion officielle distincte.",
+      "question": "Pour les communiqués FR et AR de Tanger Med sous dérogation écrite, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Conditions générales",
+          "url": "https://www.tangermed.ma/fr/conditions-utilisation/",
+          "note": "La clause de propriété intellectuelle interdit notamment l’extraction même partielle des bases et la diffusion du contenu."
+        },
+        {
+          "label": "Contrôle · Communiqués Tanger Med",
+          "url": "https://www.tangermed.ma/fr/category/communiques-presse/",
+          "note": "Rubrique française de communiqués identifiée. La clause de propriété intellectuelle interdit la reprise du contenu et l’extraction même partielle des bases. Écarter ce canal sans dérogation."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://www.marsamaroc.co.ma/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Marsa Maroc",
+      "category": "Ports",
+      "priority": "P1",
+      "zone": "Maroc",
+      "relevance": "Haute",
+      "focus": "Identifier les développements des terminaux, les résultats et les nouveaux partenariats.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Actualités",
+          "url": "https://www.marsamaroc.co.ma/fr/actualites",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "Communiqués de presse",
+          "url": "https://www.marsamaroc.co.ma/fr/term/communiques-de-presse",
+          "languages": [
+            "FR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "بلاغات صحفية",
+          "url": "https://www.marsamaroc.co.ma/ar/بلاغات-صحفية",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.marsamaroc.co.ma/fr/actualites",
+          "detail": "Liste Actualités lisible. Lien du 17 février 2025 retrouvé, titre et date confirmés par indexation uniquement pour le détail. Ne pas utiliser la rubrique des communiqués."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "Restreint",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les conditions exigent un accord écrit préalable pour reproduire tout ou partie des éléments du site. Demander un accord explicite limité au test. La rubrique des communiqués ayant renvoyé un refus est exclue.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "Contact presse Marsa Maroc · Pour la rubrique Actualités et l’article du 17 février 2025 sur Nador West Med, pouvez-vous préciser par écrit si le test est autorisé ? La rubrique des communiqués est exclue.",
+      "question": "Pour la rubrique Actualités et l’article du 17 février 2025 sur Nador West Med, pouvez-vous préciser par écrit si le test est autorisé ? La rubrique des communiqués est exclue. Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · Marsa Maroc",
+          "url": "https://www.marsamaroc.co.ma/fr/communiques-de-presse",
+          "note": "Refus observé sur la rubrique des communiqués. Aucun nouvel essai du collecteur. La rubrique Actualités est traitée séparément."
+        },
+        {
+          "label": "Mentions d’utilisation",
+          "url": "https://www.marsamaroc.co.ma/en/terms-use",
+          "note": "La page mentionne en français l’exigence d’un accord écrit préalable pour reproduction ou adaptation."
+        },
+        {
+          "label": "Contrôle · Actualités Marsa Maroc",
+          "url": "https://www.marsamaroc.co.ma/fr/actualites",
+          "note": "Rubrique de presse identifiée en français. Accord écrit préalable prévu pour la reproduction même partielle. Vérifier la portée d’un usage limité aux titres et liens avant intégration."
+        },
+        {
+          "label": "Orientation pour la demande",
+          "url": "https://www.marsamaroc.co.ma/fr/contact/contact-presse",
+          "note": "Contact presse Marsa Maroc · Contact ou point d’entrée public. Aucun envoi, aucune décision présumée."
+        },
+        {
+          "label": "Actualité Nador West Med",
+          "url": "https://www.marsamaroc.co.ma/fr/actualites/marsa-maroc-et-til-filiale-du-groupe-msc-concluent-un-accord-de-partenariat-portant-sur",
+          "note": "Liste Actualités lisible. Lien du 17 février 2025 retrouvé, titre et date confirmés par indexation uniquement pour le détail. Ne pas utiliser la rubrique des communiqués."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.iea.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Agence internationale de l’énergie (AIE)",
+      "category": "Énergie",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Distinguer la veille énergétique des analyses et séries sous licence.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "News",
+          "url": "https://www.iea.org/news/",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Produits de données et API",
+          "url": "https://www.iea.org/documentation",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Selon produit",
+          "access": "Clé et licence dédiées"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Accès restreint",
+          "url": "https://www.iea.org/documentation",
+          "detail": "Clé réservée aux licences Enterprise ou Global Enterprise. Aucune habilitation vérifiée."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.iea.org/news/",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "Restreint",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les conditions indexées de l’AIE distinguent la licence des contenus et l’accès au site. De nombreux textes de l’AIE sont sous CC BY 4.0, avec exceptions. Un usage déjà couvert ne requiert pas de permission écrite supplémentaire. La lecture automatisée via la passerelle et ses limites restent à confirmer. Exclure l’audio, les images et les contenus tiers.",
+      "limits": "Test ponctuel demandé uniquement. Trois requêtes HTTPS au maximum, espacées d’au moins 10 s. Aucun quota ni accord vérifié pour ce mode d’accès. Aucune programmation.",
+      "proposal": "Demander une clarification à rights@iea.org. Utiliser le formulaire officiel si le test dépasse les usages couverts. Aucun accès aux fichiers audio ni aux plateformes tierces.",
+      "question": "Les conditions de l’AIE couvrent-elles le test suivant sur /news/ et la page du 18 décembre 2026 relative au podcast sur l’emploi, hors audio et éléments tiers ? Autorisez-vous un test interne unique par SC-Hub/2.0 via Tor, sans changement volontaire de circuit, avec au plus trois requêtes espacées d’au moins 10 s (robots.txt, liste, article lié) ? Analyse en mémoire, seuls des compteurs sont transmis au modèle local. Aucun texte conservé ni publié. Quelles limites et quelle attribution appliquer ? Séparément, autorisez-vous le stockage interne du titre, du lien, de la date, de la langue et de la source ?",
+      "refs": [
+        {
+          "label": "HTML · AIE",
+          "url": "https://www.iea.org/news/new-podcast-episode-explores-how-the-age-of-electricity-the-hormuz-crisis-and-ai-are-affecting-energy-jobs",
+          "note": "La liste /news/ mène à cette actualité anglaise du 18 décembre 2026. Le titre et la date sont visibles sur le détail. Le chemin convient au contrôle de préfixe. Distinguer les actualités des commentaires également présents et vérifier la date ISO."
+        },
+        {
+          "label": "Cadre de licence",
+          "url": "https://www.iea.org/terms",
+          "note": "Contrôler la mention CC de chaque élément, ses exceptions et les droits de tiers."
+        },
+        {
+          "label": "Matériel non CC",
+          "url": "https://www.iea.org/terms/terms-of-use-for-non-cc-material",
+          "note": "Restrictions particulières notamment sur les traitements IA."
+        },
+        {
+          "label": "Contrôle · API de diffusion",
+          "url": "https://www.iea.org/documentation",
+          "note": "L’API Releases distribue des fichiers. Les actualités en anglais sont visibles sur le site. La licence ouverte de nombreux textes comporte des exceptions, notamment les données autonomes et les contenus de tiers. Flux éditorial à confirmer."
+        },
+        {
+          "label": "AIE · procédure de demande",
+          "url": "https://www.iea.org/terms/rights-requests",
+          "note": "Extrait officiel indexé. Si l’usage sort du cadre prévu, joindre le formulaire de l’AIE à la demande adressée à rights@iea.org. Ouverture directe non disponible lors de cette revue."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://www.irena.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Agence internationale pour les énergies renouvelables (IRENA)",
+      "category": "Énergie",
+      "priority": "P1",
+      "zone": "International",
+      "relevance": "Haute",
+      "focus": "Suivre le renouvelable au Maroc et en Afrique, avec séparation des nouvelles et publications.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "Latest News",
+          "url": "https://www.irena.org/News",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "Communiqués via le répertoire RSS",
+          "url": "https://www.irena.org/rssfeed",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "Publications via RSS",
+          "url": "https://www.irena.org/rssfeed",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "خبر صحفي · Maroc et IRENA, 2021",
+          "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Press-Release/2021/Jun/PRESS-RELEASE-IRENA-Morocco-MoU_IRENA_FINAL-Ara-v2.pdf",
+          "languages": [
+            "AR"
+          ],
+          "frequency": "Ponctuel",
+          "access": "Exemple indexé. URL sans paramètres non testée."
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.irena.org/rssfeed",
+          "detail": "Répertoire officiel indexé. Contrôle Ubuntu antérieur du 31/12/2026 arrêté au HTTP 403 des règles. Aucun accès au flux ni nouvelle tentative. À conserver hors campagne."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.irena.org/News",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Identifié",
+          "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Press-Release/2021/Jun/PRESS-RELEASE-IRENA-Morocco-MoU_IRENA_FINAL-Ara-v2.pdf",
+          "detail": "Communiqué historique en arabe. Aucun constat sur la couverture AR actuelle."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "Restreint",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les conditions indexées permettent certains usages non commerciaux avec attribution à IRENA, sans suggestion d’affiliation. Vérifier les exceptions pour les outils, les tiers et la finalité de la veille. Aucun quota RSS établi.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Demander un canal admis pour Latest News et les langues disponibles. Maintenir le blocage après le refus observé.",
+      "question": "Pour le flux Latest News d’IRENA consacré aux énergies renouvelables, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Conditions IRENA",
+          "url": "https://www.irena.org/terms-and-conditions",
+          "note": "Extraits indexés. Les plateformes et outils peuvent avoir des conditions propres. Lecture directe non aboutie."
+        },
+        {
+          "label": "Contrôle · Répertoire RSS",
+          "url": "https://www.irena.org/rssfeed",
+          "note": "Le répertoire indexé annonce Latest News. Le précédent contrôle des règles par Ubuntu a reçu HTTP 403. Aucun nouvel essai du collecteur ni changement d’identité."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://supplychaindigital.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Supply Chain Digital",
+      "category": "Supply chain",
+      "priority": "P3",
+      "zone": "International",
+      "relevance": "Faible",
+      "focus": "Distinguer la rédaction logistique des communiqués distribués par des tiers.",
+      "topics": [
+        {
+          "family": "Actualités",
+          "label": "News",
+          "url": "https://supplychaindigital.com/news",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Communiqués",
+          "label": "Press releases",
+          "url": "https://supplychaindigital.com/press-releases",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://supplychaindigital.com/news",
+          "detail": "Surveillance par robot exclue du contrat standard. Aucun accès automatisé par SC-Hub."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "Restreint",
+        "Collecte automatisée": "Interdit",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "Restreint",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "Restreint",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Restreint",
+        "Attribution": "À confirmer",
+        "Redistribution": "Restreint"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "Restreint",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Le contrat exclut explicitement les robots de surveillance et la fouille automatisée, sous réserve des règles impératives applicables. Aucune dérogation documentée.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Suspendre toute intégration et demander une licence de veille pour les seules nouvelles de la rédaction.",
+      "question": "Pour les titres éditoriaux de Supply Chain Digital hors syndication, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "User agreement",
+          "url": "https://supplychaindigital.com/user-agreement",
+          "note": "Utilisation professionnelle ou commerciale limitée, licence nécessaire pour réutiliser les contenus commercialement."
+        },
+        {
+          "label": "Contrôle · Actualités de la rédaction",
+          "url": "https://supplychaindigital.com/news",
+          "note": "Le contrat, section No text or data mining, or web scraping, exclut notamment la surveillance automatisée. Aucun accord spécifique identifié pour SC-Hub. Ne pas activer le collecteur."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://www.logisticsmgmt.com/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Logistics Management",
+      "category": "Supply chain",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Suivre les annonces de transport, entreposage et technologies logistiques.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Press releases",
+          "url": "https://www.logisticsmgmt.com/press-releases",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Actualités accessibles par abonnement RSS",
+          "url": "https://www.logisticsmgmt.com/site/follow_us",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "Téléchargements récents",
+          "url": "https://www.logisticsmgmt.com/download/latest",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Conditions de téléchargement à vérifier"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Documenté",
+          "url": "https://www.logisticsmgmt.com/site/follow_us",
+          "detail": "Le guide officiel indexé mentionne https://feeds.feedburner.com/logisticsmgmt/latest. Hébergement distinct de www.logisticsmgmt.com, incompatible avec le périmètre actuel. Aucune requête du collecteur."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://www.logisticsmgmt.com/press-releases",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les instructions d’abonnement par lecteur RSS ne précisent pas la licence de stockage des entrées ou de rediffusion.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Rechercher une adresse HTTPS de première partie et confirmer les droits de stockage. Ne pas ajouter FeedBurner au catalogue comme éditeur.",
+      "question": "Pour les entrées RSS de Logistics Management, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Reprints",
+          "url": "https://www.logisticsmgmt.com/site/reprints",
+          "note": "Circuit de réimpression repéré dans l’index, conditions détaillées non vérifiées."
+        },
+        {
+          "label": "Contrôle · Guide RSS",
+          "url": "https://www.logisticsmgmt.com/site/follow_us",
+          "note": "Le guide indexé désigne feeds.feedburner.com/logisticsmgmt/latest. Cette adresse sort du domaine autorisé. Aucun changement de domaine effectué."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  },
+  {
+    "url": "https://cscmp.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "Council of Supply Chain Management Professionals (CSCMP)",
+      "category": "Supply chain",
+      "priority": "P2",
+      "zone": "International",
+      "relevance": "Moyenne",
+      "focus": "Séparer les annonces de l’association de son rapport de référence sur la logistique.",
+      "topics": [
+        {
+          "family": "Communiqués",
+          "label": "Press releases",
+          "url": "https://cscmp.org/CSCMP/CSCMP/Footer/Press_Releases.aspx",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Actualités",
+          "label": "Featured News",
+          "url": "https://cscmp.org/CSCMP/CSCMP/Develop/Research/Featured_News.aspx",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Rapports",
+          "label": "State of Logistics Report",
+          "url": "https://cscmp.org/CSCMP/Research/Reports_and_Surveys/State_of_Logistics_Report/CSCMP/Educate/State_of_Logistics_Report.aspx",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Annuel",
+          "access": "Vérifier les conditions de licence du rapport"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://cscmp.org/CSCMP/CSCMP/Footer/Press_Releases.aspx",
+          "detail": "Archive sans www vérifiée. Le lien du 6 juin 2024 mène à un PDF, pas à une page HTML. Une liste récente est à demander."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "À confirmer",
+        "Publication Africa-Chain": "À confirmer",
+        "Attribution": "À confirmer",
+        "Redistribution": "À confirmer"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "L’archive de presse renvoie à un PDF pour l’annonce de juin 2024. Les conditions d’adhésion ne confirment pas l’accès automatisé ni la réutilisation des communiqués. La page Media présente surtout des contenus audiovisuels.",
+      "limits": "Aucun quota vérifié pour cet usage. Le délai proposé est de dix secondes, sans autorisation de collecte ni de planification.",
+      "proposal": "Annuaire CSCMP · Quel canal de presse récent, ouvert aux non-membres, propose des communiqués en RSS, Atom ou HTML, indépendamment des PDF de l’archive et de la page audiovisuelle ?",
+      "question": "Quel canal de presse récent, ouvert aux non-membres, propose des communiqués en RSS, Atom ou HTML, indépendamment des PDF de l’archive et de la page audiovisuelle ? Test interne unique par SC-Hub/2.0 via Tor sans rotation volontaire, trois requêtes HTTPS au maximum (robots.txt, liste, article), espacées d’au moins 10 s. Traitement en mémoire, seuls des compteurs vont au modèle local. Aucun texte conservé ni publié. Quelles limites et quel crédit appliquer ? Séparément, pouvons-nous conserver titre, URL, source, date et langue en interne ?",
+      "refs": [
+        {
+          "label": "HTML · CSCMP",
+          "url": "https://cscmp.org/CSCMP/CSCMP/Footer/Press_Releases.aspx",
+          "note": "Archive sans www vérifiée. Le lien du 6 juin 2024 mène à un PDF, pas à une page HTML. Une liste récente est à demander."
+        },
+        {
+          "label": "Adhésion",
+          "url": "https://cscmp.org/CSCMP/CSCMP/Join/Professional_Membership.aspx",
+          "note": "Les services membres sont distincts des pages de presse. Aucun compte utilisé."
+        },
+        {
+          "label": "Contrôle · Archives presse",
+          "url": "https://cscmp.org/CSCMP/Footer/Press_Releases.aspx",
+          "note": "Archives de communiqués repérées par indexation sans www. Le lien antérieur avec www n’a pas pu être confirmé. Couverture actuelle et syndication à vérifier."
+        },
+        {
+          "label": "Orientation pour la demande",
+          "url": "https://cscmp.org/CSCMP/Footer/Contact_Us.aspx",
+          "note": "Annuaire CSCMP · Contact ou point d’entrée public. Aucun envoi, aucune décision présumée."
+        },
+        {
+          "label": "Destination du lien du 6 juin 2024",
+          "url": "https://cscmp.org/common/Uploaded%20files/PressReleases/CSCMP-FreightPath%20PR%20FINAL%2006Jun2024.pdf",
+          "note": "Le lien d’archive mène à un document PDF de deux pages."
+        }
+      ],
+      "compatibility": "Non testée"
+    }
+  },
+  {
+    "url": "https://trainsonline.unctad.org/",
+    "document": {
+      "checked": "2026-12-31",
+      "publisher": "CNUCED · TRAINS",
+      "category": "Réglementation",
+      "priority": "P3",
+      "zone": "International",
+      "relevance": "Faible",
+      "focus": "Inventorier les tarifs et mesures non tarifaires comme jeu de données distinct de la veille de presse.",
+      "topics": [
+        {
+          "family": "Données",
+          "label": "Présentation TRAINS",
+          "url": "https://trainsonline.unctad.org/about",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "À confirmer",
+          "access": "Page publique repérée, accès machine à confirmer"
+        },
+        {
+          "family": "Données",
+          "label": "Bulk Data Download",
+          "url": "https://trainsonline.unctad.org/bulkDataDownload",
+          "languages": [
+            "EN"
+          ],
+          "frequency": "Selon millésime, à confirmer",
+          "access": "Licence et accès effectif à confirmer"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "RSS",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "Atom",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "API",
+          "status": "Non trouvé",
+          "url": "",
+          "detail": "Non trouvé dans les références du périmètre. Disponibilité à confirmer."
+        },
+        {
+          "kind": "HTML",
+          "status": "Identifié",
+          "url": "https://trainsonline.unctad.org/about",
+          "detail": "Index de consultation uniquement. Aucun sélecteur testé."
+        },
+        {
+          "kind": "Fichiers",
+          "status": "Identifié",
+          "url": "https://trainsonline.unctad.org/bulkDataDownload",
+          "detail": "Téléchargement en masse répertorié, aucun fichier récupéré."
+        }
+      ],
+      "rights": {
+        "Consultation": "À confirmer",
+        "Collecte automatisée": "À confirmer",
+        "Stockage des métadonnées": "À confirmer",
+        "Extraits": "À confirmer",
+        "Résumé automatisé": "À confirmer",
+        "Analyse IA": "À confirmer",
+        "Veille interne": "Restreint",
+        "Publication Africa-Chain": "Interdit",
+        "Attribution": "À confirmer",
+        "Redistribution": "Interdit"
+      },
+      "permissions": {
+        "Titre": "À confirmer",
+        "URL canonique": "À confirmer",
+        "Source": "À confirmer",
+        "Publication": "À confirmer",
+        "Modification": "À confirmer",
+        "Langue": "À confirmer",
+        "Catégorie": "À confirmer",
+        "Auteur": "À confirmer",
+        "Résumé": "À confirmer",
+        "Extrait": "À confirmer",
+        "Pays": "À confirmer",
+        "Organisations": "À confirmer",
+        "Secteur": "À confirmer",
+        "Indicateurs": "À confirmer"
+      },
+      "rationale": "Les données ne constituent pas un fil de nouvelles. Leur redistribution dans un autre outil est exclue en l’absence de permission écrite.",
+      "limits": "Fréquence de collecte et quota journalier à confirmer. Aucun passage autorisé dans SC-Hub.",
+      "proposal": "Exclure du pilote éditorial. Instruire séparément l’intégration d’indicateurs dérivés.",
+      "question": "Pour les indicateurs tarifaires TRAINS intégrés à un outil tiers, autorisez-vous une veille interne automatisée via une passerelle Tor fixe dans sa configuration, sans rotation volontaire ? Quel canal, quelles rubriques et quelles limites par minute et par jour ? Peut-on garder titre, URL, source, dates, langue et secteur, ou un court extrait, et produire un résumé par IA ? Séparément, que peut publier Africa-Chain et avec quelle attribution ?",
+      "refs": [
+        {
+          "label": "Disclaimer TRAINS",
+          "url": "https://trainsonline.unctad.org/disclaimer",
+          "note": "Index officiel indiquant qu’une diffusion dans un autre outil requiert une autorisation écrite du service compétent."
+        },
+        {
+          "label": "Contrôle · Portail de données",
+          "url": "https://trainsonline.unctad.org/disclaimer",
+          "note": "La notice indexée autorise certains usages avec crédit et limite la rediffusion. Il s’agit de données commerciales et réglementaires, hors périmètre des actualités et communiqués. Réserver à une étude de données distincte."
+        }
+      ],
+      "compatibility": "Incompatible"
+    }
+  }
+]
