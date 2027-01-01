@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.parsers import JSONParser
@@ -13,7 +14,7 @@ from rest_framework.views import APIView
 
 from .catalogue import SiteForm
 from .feeds import feed_section, MAX_ITEMS
-from .html_review import KEY, active, current_review
+from .html_review import KEY, ReviewTicket, active, current_review
 from .models import Site, Health, Campaign, Research
 from .privacy import recent, state
 from .qualification import excluded
@@ -61,6 +62,7 @@ def proof():
 class StartFeedURL(APIView):
     parser_classes = [JSONParser]
 
+    @extend_schema(operation_id="start_feed_review", request=FeedRequest, responses={202: ReviewTicket})
     @transaction.atomic
     def post(self, request):
         form = FeedRequest(data=request.data)
@@ -85,7 +87,15 @@ class StartFeedURL(APIView):
         return Response({"ticket":ticket},status=202,headers={"Cache-Control":"no-store"})
 
 
+class FeedReviewStatus(serializers.Serializer):
+    state = serializers.CharField()
+    step = serializers.IntegerField(required=False)
+    error = serializers.CharField(required=False)
+    site = SiteForm(required=False)
+
+
 class FeedURLStatus(APIView):
+    @extend_schema(operation_id="get_feed_review", responses=FeedReviewStatus)
     def get(self, request, ticket):
         entry = current_review()
         job = entry.signal if entry else {}

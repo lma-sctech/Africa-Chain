@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import PolymorphicProxySerializer, extend_schema
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -33,11 +34,12 @@ class RequestBase(serializers.Serializer):
 
 
 class URLRequest(RequestBase):
+    mode = serializers.ChoiceField(choices=["url"])
     article = serializers.CharField(max_length=700, trim_whitespace=False)
     version = serializers.IntegerField(min_value=1)
 
 
-class Sample(RequestBase):
+class HTMLSample(RequestBase):
     listing = serializers.CharField(max_length=60000, trim_whitespace=False)
     detail = serializers.CharField(max_length=60000, trim_whitespace=False)
 
@@ -177,13 +179,36 @@ def lookup(request, ticket):
     return entry
 
 
+class ReviewTicket(serializers.Serializer):
+    ticket = serializers.UUIDField()
+
+
+class ReviewStatus(serializers.Serializer):
+    state = serializers.CharField()
+    error = serializers.CharField(required=False)
+    plan = serializers.DictField(required=False)
+
+
+class ReviewConfirmation(serializers.Serializer):
+    confirmed = serializers.BooleanField()
+
+
 class ReviewHTML(APIView):
+    @extend_schema(
+        operation_id="start_html_review",
+        request=PolymorphicProxySerializer(
+            component_name="HTMLReviewRequest",
+            serializers=[HTMLSample, URLRequest],
+            resource_type_field_name=None,
+        ),
+        responses={202: ReviewTicket},
+    )
     @transaction.atomic
     def post(self, request):
         if not isinstance(request.data, dict):
             raise ValidationError("Format invalide.")
         remote = request.data.get("mode") == "url"
-        form = (URLRequest if remote else Sample)(data=request.data)
+        form = (URLRequest if remote else HTMLSample)(data=request.data)
         form.is_valid(raise_exception=True)
         args = form.validated_data
         lock()
@@ -234,6 +259,7 @@ class ReviewHTML(APIView):
 
 
 class ReviewDecision(APIView):
+    @extend_schema(operation_id="get_html_review", responses=ReviewStatus)
     def get(self, request, ticket):
         job = lookup(request, ticket).signal
         if job["state"] == "pending" and not recent(KEY, 20):
@@ -241,6 +267,7 @@ class ReviewDecision(APIView):
         return Response({k:job[k] for k in ("state", "plan", "error") if k in job},
                         headers={"Cache-Control":"no-store"})
 
+    @extend_schema(operation_id="confirm_html_review", request=ReviewConfirmation, responses=SiteForm)
     @transaction.atomic
     def post(self, request, ticket):
         lock()

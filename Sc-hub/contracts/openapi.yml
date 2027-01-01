@@ -161,6 +161,35 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/publications/reading:
+    post:
+      operationId: reading
+      tags:
+      - publications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/runner/{action}:
     post:
       operationId: runner
@@ -280,35 +309,6 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/sources:
-    post:
-      operationId: sources
-      tags:
-      - sources
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: {}
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              additionalProperties: {}
-          multipart/form-data:
-            schema:
-              type: object
-              additionalProperties: {}
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties: {}
-          description: ''
   /api/v1/sources/{id}/research:
     get:
       operationId: sources_research_retrieve
@@ -432,6 +432,125 @@ paths:
               schema:
                 $ref: '#/components/schemas/SiteForm'
           description: ''
+  /api/v1/sources/feed-url:
+    post:
+      operationId: start_feed_review
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+          description: ''
+  /api/v1/sources/feed-url/{ticket}:
+    get:
+      operationId: get_feed_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedReviewStatus'
+          description: ''
+  /api/v1/sources/html-review:
+    post:
+      operationId: start_html_review
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HTMLReviewRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+          description: ''
+  /api/v1/sources/html-review/{ticket}:
+    get:
+      operationId: get_html_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewStatus'
+          description: ''
+    post:
+      operationId: confirm_html_review
+      parameters:
+      - in: path
+        name: ticket
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewConfirmation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteForm'
+          description: ''
   /api/v1/sources/qualification:
     post:
       operationId: sources_qualification_create
@@ -500,6 +619,26 @@ paths:
               schema:
                 type: object
                 additionalProperties: {}
+          description: ''
+  /api/v1/sources/validate-feed:
+    post:
+      operationId: sources_validate_feed_create
+      tags:
+      - sources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedSample'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteForm'
           description: ''
 components:
   schemas:
@@ -699,6 +838,69 @@ components:
         * `Communiqués` - Communiqués
         * `Rapports` - Rapports
         * `Données` - Données
+    FeedRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        version:
+          type: integer
+          minimum: 1
+        source_url:
+          type: string
+          maxLength: 1100
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+      - id
+      - source_url
+      - updated
+      - version
+    FeedReviewStatus:
+      type: object
+      properties:
+        state:
+          type: string
+        step:
+          type: integer
+        error:
+          type: string
+        site:
+          $ref: '#/components/schemas/SiteForm'
+      required:
+      - state
+    FeedSample:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        version:
+          type: integer
+          minimum: 1
+        source_url:
+          type: string
+          maxLength: 1100
+        xml:
+          type: string
+          maxLength: 524288
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+      - id
+      - source_url
+      - updated
+      - version
+      - xml
     FormatEnum:
       enum:
       - html
@@ -709,6 +911,42 @@ components:
         * `html` - html
         * `rss` - rss
         * `atom` - atom
+    HTMLReviewRequest:
+      oneOf:
+      - $ref: '#/components/schemas/HTMLSample'
+      - $ref: '#/components/schemas/URLRequest'
+    HTMLSample:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        article:
+          type: string
+          maxLength: 700
+        confirmed:
+          type: boolean
+        listing:
+          type: string
+          maxLength: 60000
+        detail:
+          type: string
+          maxLength: 60000
+      required:
+      - article
+      - confirmed
+      - detail
+      - id
+      - listing
+      - updated
+    ModeEnum:
+      enum:
+      - url
+      type: string
+      description: '* `url` - url'
     PatchedCorrection:
       type: object
       properties:
@@ -780,6 +1018,13 @@ components:
       - rights
       - sections
       - updated
+    ReviewConfirmation:
+      type: object
+      properties:
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
     ReviewEnum:
       enum:
       - reviewed
@@ -790,6 +1035,26 @@ components:
         * `reviewed` - reviewed
         * `revise` - revise
         * `pending` - pending
+    ReviewStatus:
+      type: object
+      properties:
+        state:
+          type: string
+        error:
+          type: string
+        plan:
+          type: object
+          additionalProperties: {}
+      required:
+      - state
+    ReviewTicket:
+      type: object
+      properties:
+        ticket:
+          type: string
+          format: uuid
+      required:
+      - ticket
     RightsEnum:
       enum:
       - pending
@@ -1046,6 +1311,32 @@ components:
         * `FR` - FR
         * `AR` - AR
         * `EN` - EN
+    URLRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        updated:
+          type: string
+          maxLength: 64
+        article:
+          type: string
+          maxLength: 700
+        confirmed:
+          type: boolean
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        version:
+          type: integer
+          minimum: 1
+      required:
+      - article
+      - confirmed
+      - id
+      - mode
+      - updated
+      - version
   securitySchemes:
     cookieAuth:
       type: apiKey

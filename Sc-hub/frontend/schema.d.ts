@@ -100,6 +100,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/publications/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reading"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runner/{action}": {
         parameters: {
             query?: never;
@@ -143,22 +159,6 @@ export interface paths {
         put?: never;
         post: operations["session_create"];
         delete: operations["session_destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sources": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["sources"];
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -212,6 +212,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sources/feed-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["start_feed_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sources/feed-url/{ticket}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_feed_review"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sources/html-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["start_html_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sources/html-review/{ticket}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_html_review"];
+        put?: never;
+        post: operations["confirm_html_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sources/qualification": {
         parameters: {
             query?: never;
@@ -254,6 +318,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["sources_simulate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sources/validate-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["sources_validate_feed_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -337,6 +417,27 @@ export interface components {
          * @enum {string}
          */
         FamilyEnum: "Actualités" | "Communiqués" | "Rapports" | "Données";
+        FeedRequest: {
+            id: number;
+            updated: string;
+            version: number;
+            source_url: string;
+            confirmed: boolean;
+        };
+        FeedReviewStatus: {
+            state: string;
+            step?: number;
+            error?: string;
+            site?: components["schemas"]["SiteForm"];
+        };
+        FeedSample: {
+            id: number;
+            updated: string;
+            version: number;
+            source_url: string;
+            xml: string;
+            confirmed: boolean;
+        };
         /**
          * @description * `html` - html
          *     * `rss` - rss
@@ -344,6 +445,20 @@ export interface components {
          * @enum {string}
          */
         FormatEnum: "html" | "rss" | "atom";
+        HTMLReviewRequest: components["schemas"]["HTMLSample"] | components["schemas"]["URLRequest"];
+        HTMLSample: {
+            id: number;
+            updated: string;
+            article: string;
+            confirmed: boolean;
+            listing: string;
+            detail: string;
+        };
+        /**
+         * @description * `url` - url
+         * @enum {string}
+         */
+        ModeEnum: "url";
         PatchedCorrection: {
             revision?: number;
             changes?: {
@@ -376,6 +491,9 @@ export interface components {
             evidence: string;
             sections: components["schemas"]["Section"][];
         };
+        ReviewConfirmation: {
+            confirmed: boolean;
+        };
         /**
          * @description * `reviewed` - reviewed
          *     * `revise` - revise
@@ -383,6 +501,17 @@ export interface components {
          * @enum {string}
          */
         ReviewEnum: "reviewed" | "revise" | "pending";
+        ReviewStatus: {
+            state: string;
+            error?: string;
+            plan?: {
+                [key: string]: unknown;
+            };
+        };
+        ReviewTicket: {
+            /** Format: uuid */
+            ticket: string;
+        };
         /**
          * @description * `pending` - pending
          *     * `allowed` - allowed
@@ -489,6 +618,14 @@ export interface components {
          * @enum {string}
          */
         TopicLanguagesEnum: "FR" | "AR" | "EN";
+        URLRequest: {
+            id: number;
+            updated: string;
+            article: string;
+            confirmed: boolean;
+            mode: components["schemas"]["ModeEnum"];
+            version: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -675,6 +812,39 @@ export interface operations {
             };
         };
     };
+    reading: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+                "application/x-www-form-urlencoded": {
+                    [key: string]: unknown;
+                };
+                "multipart/form-data": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     runner: {
         parameters: {
             query?: never;
@@ -815,39 +985,6 @@ export interface operations {
             };
         };
     };
-    sources: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": {
-                    [key: string]: unknown;
-                };
-                "application/x-www-form-urlencoded": {
-                    [key: string]: unknown;
-                };
-                "multipart/form-data": {
-                    [key: string]: unknown;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-        };
-    };
     sources_research_retrieve: {
         parameters: {
             query?: never;
@@ -967,6 +1104,123 @@ export interface operations {
             };
         };
     };
+    start_feed_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewTicket"];
+                };
+            };
+        };
+    };
+    get_feed_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedReviewStatus"];
+                };
+            };
+        };
+    };
+    start_html_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HTMLReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HTMLReviewRequest"];
+                "multipart/form-data": components["schemas"]["HTMLReviewRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewTicket"];
+                };
+            };
+        };
+    };
+    get_html_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewStatus"];
+                };
+            };
+        };
+    };
+    confirm_html_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewConfirmation"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReviewConfirmation"];
+                "multipart/form-data": components["schemas"]["ReviewConfirmation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteForm"];
+                };
+            };
+        };
+    };
     sources_qualification_create: {
         parameters: {
             query?: never;
@@ -1038,6 +1292,29 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    sources_validate_feed_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedSample"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteForm"];
                 };
             };
         };
